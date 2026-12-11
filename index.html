@@ -1,0 +1,2929 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<!--
+  ผังบรรพบุรุษ: ไฟล์เดียวที่รวมทุกอย่างไว้แล้ว สร้างจาก index.html ด้วย build-standalone.js
+  อย่าแก้ไฟล์นี้ตรงๆ ให้แก้ไฟล์ต้นฉบับแล้ว build ใหม่ (npm run build)
+  ไม่โหลดอะไรจากภายนอกเลย: เปิดแบบออฟไลน์ จาก USB หรือแนบอีเมลได้
+  ข้อมูลผังเก็บในเบราว์เซอร์ของเครื่องที่เปิดไฟล์ ไม่ได้อยู่ในไฟล์นี้ ย้ายข้อมูลด้วยเมนู ไฟล์ > Export JSON / Import JSON
+-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ผังบรรพบุรุษ</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLguJzguLHguIfguJrguKPguKPguJ7guJrguLjguKPguLjguKkiPgogIDwhLS0g4Lie4Li34LmJ4LiZ4LiB4Liy4Lij4LmM4LiU4Liq4Li14LmA4LiU4Li14Lii4Lin4LiB4Lix4LiaIGJvYXJkIC0tPgogIDxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI2MiIgaGVpZ2h0PSI2MiIgcng9IjE0IiBmaWxsPSIjZjRmMWVhIiBzdHJva2U9IiMyZjNlNDYiIHN0cm9rZS13aWR0aD0iMiIvPgogIDwhLS0g4LmA4Liq4LmJ4LiZ4LiE4Li54LmI4Liq4Lih4Lij4LiqICsg4LmA4Liq4LmJ4LiZ4Lil4LiH4Lir4Liy4Lil4Li54LiBIC0tPgogIDxwYXRoIGQ9Ik0yOCAxOEgzNk0zMiAxOFY0MSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmYzZTQ2IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJzcXVhcmUiLz4KICA8IS0tIOC4nuC5iOC4rSDguYHguKHguYggLS0+CiAgPHJlY3QgeD0iNyIgeT0iMTAiIHdpZHRoPSIyMSIgaGVpZ2h0PSIxNiIgcng9IjQiIGZpbGw9IiMzYjgyZjYiLz4KICA8cmVjdCB4PSIzNiIgeT0iMTAiIHdpZHRoPSIyMSIgaGVpZ2h0PSIxNiIgcng9IjQiIGZpbGw9IiNlYzQ4OTkiLz4KICA8IS0tIOC4hOC4meC4q+C4peC4seC4gSAo4q2QIOC4quC4teC4l+C4reC4hykgLS0+CiAgPHJlY3QgeD0iMjAiIHk9IjQxIiB3aWR0aD0iMjQiIGhlaWdodD0iMTYiIHJ4PSI0IiBmaWxsPSIjZjU5ZTBiIi8+Cjwvc3ZnPgo=" type="image/svg+xml">
+<style>/* inlined: style.css */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; font-family: "Segoe UI", Tahoma, sans-serif; color: #222; }
+body { display: flex; flex-direction: column; }
+#toolbar { display: flex; gap: 6px; align-items: center; padding: 8px 12px; background: #2f3e46; color: #fff; flex-wrap: wrap; }
+#toolbar .title { margin-right: 10px; display: inline-flex; align-items: center; gap: 8px; }
+#toolbar .title img { display: block; }
+.spacer { flex: 1; }
+button { font: inherit; padding: 5px 12px; border: 1px solid #bbb; border-radius: 6px; background: #fff; color: #222; cursor: pointer; }
+button:hover { background: #eef3f5; }
+button.primary { background: #2a7de1; color: #fff; border-color: #2a7de1; }
+button.primary:hover { background: #1f68c0; }
+button.danger { color: #b3261e; }
+.seg { display: inline-flex; margin-left: 8px; }
+.seg button { border-radius: 0; max-width: 240px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.seg button:first-child { border-radius: 6px 0 0 6px; }
+.seg button:last-child { border-radius: 0 6px 6px 0; border-left: 0; }
+.seg button[aria-pressed="true"] { background: #f59e0b; border-color: #f59e0b; color: #222; font-weight: 600; }
+
+#board { position: relative; flex: 1; overflow: hidden; background: #f4f1ea;
+  background-image: radial-gradient(#d8d2c4 1px, transparent 1px); background-size: 24px 24px;
+  cursor: grab; touch-action: none; }
+#board.panning { cursor: grabbing; }
+:root {
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  /* สีเส้น — export.js อ่านค่าเดียวกันนี้ตอนบันทึกเป็นรูป */
+  --line: #6b6b6b; --couple: #c2410c;
+  --tone0: #2563eb; --tone1: #059669; --tone2: #9333ea; --tone3: #d97706; --tone4: #0891b2; --tone5: #be123c;
+}
+#world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+#world.smooth { transition: transform .6s var(--ease-out); }   /* จัดกลาง/ซูมด้วยปุ่ม/เปลี่ยนคนหลัก = เลื่อนกล้องนุ่มๆ */
+
+/* ---------- เส้น (SVG path มุมโค้ง) ---------- */
+#links { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+#links path { fill: none; stroke-linecap: butt; stroke-linejoin: round; }
+#links path.ln { stroke: var(--line); stroke-width: 2; transition: opacity .25s, stroke .25s, stroke-width .25s; }
+#links path.couple { stroke: var(--couple); stroke-width: 2.5; }
+#links path.casing { stroke: #f4f1ea; stroke-width: 7; }
+/* สีของครอบครัวที่เส้นทับ/ไขว้กับครอบครัวอื่น (ครอบครัวที่ทับกันได้สีไม่ซ้ำกัน) */
+#links path.tone0 { stroke: var(--tone0); stroke-width: 2.5; }
+#links path.tone1 { stroke: var(--tone1); stroke-width: 2.5; }
+#links path.tone2 { stroke: var(--tone2); stroke-width: 2.5; }
+#links path.tone3 { stroke: var(--tone3); stroke-width: 2.5; }
+#links path.tone4 { stroke: var(--tone4); stroke-width: 2.5; }
+#links path.tone5 { stroke: var(--tone5); stroke-width: 2.5; }
+/* เส้นงอก: path มี pathLength=1 → dashoffset 1 = ยังไม่มีเส้น, 0 = เต็มเส้น (delay/duration ใส่ทีละเส้นจาก render.js) */
+#links path.draw { animation-name: line-draw; animation-timing-function: cubic-bezier(.4, 0, .2, 1); animation-fill-mode: backwards; }
+@keyframes line-draw {
+  from { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+  to   { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+}
+#links g.lines { transition: opacity .25s; }
+#links g.lines.leaving { opacity: 0; }
+/* ไฮไลต์: เส้นของคนที่ชี้/เลือกเป็นสีทอง มีแสงวิ่งจากพ่อแม่ไปหาลูก เส้นอื่นจางลง */
+#links.has-hl path.ln:not(.hl) { opacity: .18; }
+#links path.ln.hl { stroke: #f59e0b; stroke-width: 4; }
+#links path.ln.couple.hl { stroke: #c2410c; stroke-width: 4; }
+#links path.flow { stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 2 12; animation: line-flow .8s linear infinite; }
+@keyframes line-flow { to { stroke-dashoffset: -14; } }
+
+/* ---------- การ์ด ---------- */
+#cards, .ghosts { position: absolute; left: 0; top: 0; }
+.card, .ghost { position: absolute; border-radius: 10px; border: 2px solid; padding: 6px 8px;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+  user-select: none; box-shadow: 0 1px 3px rgba(0,0,0,.2); overflow: hidden; }
+.card { cursor: pointer; transition: translate .2s ease, box-shadow .2s ease, opacity .25s ease; }
+/* ตอนผังเปลี่ยน การ์ดที่ยังอยู่เลื่อนไปที่ใหม่ (render.js ใส่ class anim ชั่วคราว) */
+#cards.anim .card { transition: left .6s var(--ease-out), top .6s var(--ease-out), translate .2s ease, box-shadow .2s ease, opacity .25s ease; }
+.card:hover { translate: 0 -3px; box-shadow: 0 8px 18px rgba(0,0,0,.18); }
+:is(.card, .ghost).M { background: #dbeafe; border-color: #3b82f6; }
+:is(.card, .ghost).F { background: #fce7f3; border-color: #ec4899; }
+:is(.card, .ghost).dead { filter: grayscale(.5); }
+.card.selected { outline: 4px solid #f59e0b; outline-offset: 2px; z-index: 2; }
+:is(.card, .ghost).main { border-width: 3px; box-shadow: 0 0 0 5px rgba(245,158,11,.22), 0 1px 3px rgba(0,0,0,.2); }
+.card.main:hover { box-shadow: 0 0 0 5px rgba(245,158,11,.32), 0 8px 18px rgba(0,0,0,.18); }
+:is(.card, .ghost).main::before { content: '⭐'; position: absolute; top: 2px; left: 4px; font-size: 12px; line-height: 1; }
+:is(.card, .ghost) .txt { display: flex; flex-direction: column; align-items: center; min-width: 0; max-width: 100%; }
+:is(.card, .ghost) .name { font-weight: 600; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* การ์ดที่มีรูป: รูปกลมซ้าย ข้อความชิดซ้าย */
+:is(.card, .ghost).has-photo { flex-direction: row; justify-content: flex-start; gap: 7px; padding-left: 5px; }
+:is(.card, .ghost).has-photo .txt { align-items: flex-start; text-align: left; flex: 1; }
+:is(.card, .ghost) .avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex: none;
+  border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.15); background: #fff; }
+/* ค้นหาเจอ: การ์ดกะพริบวงสีทอง */
+.card.found { z-index: 3; animation: found-pulse 1.1s ease-out 2; }
+@keyframes found-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(245,158,11,.9); }
+  100% { box-shadow: 0 0 0 18px rgba(245,158,11,0); }
+}
+:is(.card, .ghost) .years { font-size: 12px; color: #555; line-height: 1.2; margin-top: 1px; font-variant-numeric: tabular-nums; }
+:is(.card, .ghost) .years[hidden] { display: none; }
+.card.enter { animation: card-in .5s cubic-bezier(.2, .9, .3, 1.25) backwards; }
+@keyframes card-in { from { opacity: 0; scale: .7; } }
+.ghost { pointer-events: none; animation: card-out .35s ease forwards; }
+@keyframes card-out { to { opacity: 0; scale: .8; } }
+#cards.has-hl .card:not(.rel) { opacity: .4; }
+
+/* ผู้ใช้ตั้งค่าเครื่องให้ลดการเคลื่อนไหว → ไม่มีแอนิเมชัน (เส้นไฮไลต์ยังเป็นสีทองแต่ไม่วิ่ง) */
+@media (prefers-reduced-motion: reduce) {
+  .card, .ghost, #world, #links path, #links g.lines { transition: none !important; animation: none !important; }
+}
+
+#menu { position: fixed; z-index: 20; background: #fff; border: 1px solid #bbb; border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.25); padding: 6px; min-width: 190px; }
+#menu .mname { font-weight: 600; padding: 4px 8px 6px; border-bottom: 1px solid #eee; margin-bottom: 4px; }
+#menu button { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 6px 8px; border-radius: 4px; }
+#menu button:hover { background: #e8f0fe; }
+#menu button.danger:hover { background: #fde8e6; }
+#menu button:disabled:hover { background: none; }
+#menu hr { border: 0; border-top: 1px solid #eee; margin: 4px 0; }
+
+#hint { position: absolute; left: 10px; bottom: 8px; font-size: 12px; color: #666; background: rgba(255,255,255,.75); padding: 2px 8px; border-radius: 4px; pointer-events: none; }
+#empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font-size: 18px; color: #555; pointer-events: none; }
+#empty button { pointer-events: auto; }
+#empty[hidden], #menu[hidden], #toast[hidden] { display: none; }
+#toast { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); background: #333; color: #fff; padding: 8px 16px; border-radius: 6px; z-index: 30;
+  display: flex; align-items: center; gap: 10px; max-width: min(720px, 94%); }
+#toast button { padding: 3px 10px; background: #f59e0b; border-color: #f59e0b; color: #222; font-weight: 600; white-space: nowrap; }
+#toast button:hover { background: #fbbf24; }
+
+/* แถบแจ้งเตือนที่ค้างไว้จนกว่าจะแก้ได้/กดปิด (บันทึกไม่ได้, ข้อมูลเดิมยังไม่ได้สำรอง) */
+#alert { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 14px; background: #fef3c7; color: #78350f;
+  border-bottom: 2px solid #f59e0b; font-weight: 600; }
+#alert[hidden] { display: none; }
+#alert-actions { display: inline-flex; gap: 6px; }
+
+/* toolbar: ค้นหา + เมนูไฟล์ */
+.search { display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; }
+#search { font: inherit; padding: 4px 8px; border: 1px solid #bbb; border-radius: 6px; width: 170px; }
+#search-count { font-size: 13px; color: #cfe3ea; min-width: 3em; }
+.dropdown { position: relative; }
+.dropdown summary { list-style: none; cursor: pointer; padding: 5px 12px; border: 1px solid #bbb; border-radius: 6px; background: #fff; color: #222; user-select: none; }
+.dropdown summary::-webkit-details-marker { display: none; }
+.dropdown[open] summary { background: #eef3f5; }
+.dd-list { position: absolute; right: 0; top: calc(100% + 4px); z-index: 40; background: #fff; border: 1px solid #bbb; border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.25); padding: 6px; min-width: 210px; }
+.dd-list button { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 6px 8px; border-radius: 4px; }
+.dd-list button:hover { background: #e8f0fe; }
+.dd-list hr { border: 0; border-top: 1px solid #eee; margin: 4px 0; }
+button:disabled { opacity: .45; cursor: default; }
+button:disabled:hover { background: #fff; }
+
+/* หน้าต่างกู้คืน */
+.muted { color: #666; font-size: 13px; }
+.restore-list { list-style: none; margin: 0 0 8px; padding: 0; max-height: 50vh; overflow: auto; }
+.restore-list li { display: flex; align-items: center; gap: 8px; padding: 6px 4px; border-bottom: 1px solid #eee; }
+.restore-list li .when { flex: 1; }
+.restore-list li button { padding: 3px 10px; }
+#dlg-restore, #dlg-broken { width: min(560px, 94vw); }
+#dlg-broken code { background: #f3f3f3; padding: 0 4px; border-radius: 3px; font-size: 12px; }
+
+/* รูปในฟอร์ม */
+.photo-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.photo-row label { flex: 1; margin: 0; }
+#f-photo-preview { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 1px solid #ccc; }
+#f-photo-preview[hidden], #f-photo-clear[hidden] { display: none; }
+
+/* ลำดับพี่น้องในฟอร์ม: "ลูกคนที่ [n] จาก m คน" + คำเตือนเมื่อขัดกับปีเกิด (ไม่บล็อกการบันทึก) */
+.order-row { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; font-size: 14px; }
+.order-row label { display: inline; margin: 0; }
+dialog .order-row select { display: inline-block; width: auto; min-width: 110px; margin: 0; }
+.order-row[hidden], .warn[hidden] { display: none; }
+.warn { color: #78350f; background: #fef3c7; border-radius: 6px; padding: 6px 8px; margin: 0 0 8px; font-size: 13px; }
+
+dialog { border: 1px solid #999; border-radius: 10px; padding: 16px 20px; width: min(420px, 94vw); }
+dialog::backdrop { background: rgba(0,0,0,.35); }
+dialog h3 { margin: 0 0 10px; }
+dialog label { display: block; margin-bottom: 8px; font-size: 14px; }
+dialog input, dialog select, dialog textarea { display: block; width: 100%; font: inherit; padding: 5px 8px; border: 1px solid #bbb; border-radius: 5px; margin-top: 3px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+.error { color: #b3261e; margin: 4px 0; }
+
+/* ---------- พิมพ์ ----------
+   ซ่อนทุกอย่างยกเว้นผัง; app.js เขียน <style id="print-fit"> กำหนดขนาด/แนวกระดาษ A4 และ scale ให้ผังทั้งผังพอดีหน้า
+   (ใช้ได้ทั้งปุ่ม "พิมพ์" และ Ctrl+P เพราะไม่ต้องรอ event beforeprint) */
+@media print {
+  #toolbar, #alert, #hint, #toast, #menu, #empty, dialog, .ghosts, #links .flow-layer { display: none !important; }
+  html, body { height: auto; display: block; background: #fff; }
+  #board { position: relative; overflow: visible; background: #fff !important; cursor: default; }
+  #world { transition: none !important; }
+  #links path.casing { stroke: #fff; }
+  #links path.ln { opacity: 1 !important; }
+  #links path.ln.hl { stroke: var(--line); stroke-width: 2; }
+  .card, .ghost { box-shadow: none !important; translate: none !important; opacity: 1 !important; animation: none !important;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .card.selected { outline: none; }
+  .card.main { box-shadow: 0 0 0 4px rgba(245,158,11,.3) !important; }
+}
+
+</style>
+</head>
+<body>
+<header id="toolbar">
+  <strong class="title"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLguJzguLHguIfguJrguKPguKPguJ7guJrguLjguKPguLjguKkiPgogIDwhLS0g4Lie4Li34LmJ4LiZ4LiB4Liy4Lij4LmM4LiU4Liq4Li14LmA4LiU4Li14Lii4Lin4LiB4Lix4LiaIGJvYXJkIC0tPgogIDxyZWN0IHg9IjEiIHk9IjEiIHdpZHRoPSI2MiIgaGVpZ2h0PSI2MiIgcng9IjE0IiBmaWxsPSIjZjRmMWVhIiBzdHJva2U9IiMyZjNlNDYiIHN0cm9rZS13aWR0aD0iMiIvPgogIDwhLS0g4LmA4Liq4LmJ4LiZ4LiE4Li54LmI4Liq4Lih4Lij4LiqICsg4LmA4Liq4LmJ4LiZ4Lil4LiH4Lir4Liy4Lil4Li54LiBIC0tPgogIDxwYXRoIGQ9Ik0yOCAxOEgzNk0zMiAxOFY0MSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMmYzZTQ2IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJzcXVhcmUiLz4KICA8IS0tIOC4nuC5iOC4rSDguYHguKHguYggLS0+CiAgPHJlY3QgeD0iNyIgeT0iMTAiIHdpZHRoPSIyMSIgaGVpZ2h0PSIxNiIgcng9IjQiIGZpbGw9IiMzYjgyZjYiLz4KICA8cmVjdCB4PSIzNiIgeT0iMTAiIHdpZHRoPSIyMSIgaGVpZ2h0PSIxNiIgcng9IjQiIGZpbGw9IiNlYzQ4OTkiLz4KICA8IS0tIOC4hOC4meC4q+C4peC4seC4gSAo4q2QIOC4quC4teC4l+C4reC4hykgLS0+CiAgPHJlY3QgeD0iMjAiIHk9IjQxIiB3aWR0aD0iMjQiIGhlaWdodD0iMTYiIHJ4PSI0IiBmaWxsPSIjZjU5ZTBiIi8+Cjwvc3ZnPgo=" alt="" width="24" height="24"> ผังบรรพบุรุษ</strong>
+  <span class="seg" role="group" aria-label="เลิกทำ/ทำซ้ำ">
+    <button id="btn-undo" title="เลิกทำ (Ctrl+Z)" aria-label="เลิกทำ" disabled>↶</button>
+    <button id="btn-redo" title="ทำซ้ำ (Ctrl+Y)" aria-label="ทำซ้ำ" disabled>↷</button>
+  </span>
+  <button id="btn-fit" title="จัดผังให้อยู่กลางจอ">จัดกลาง</button>
+  <button id="btn-zoom-in" title="ซูมเข้า">＋</button>
+  <button id="btn-zoom-out" title="ซูมออก">－</button>
+  <span class="seg" role="group" aria-label="มุมมอง">
+    <button id="btn-view-focus" aria-pressed="true" title="บรรพบุรุษ ลุง ป้า น้า อา พี่น้อง คู่สมรส และลูกหลานของคนหลัก">⭐ ผังของ <span id="main-name"></span></button>
+    <button id="btn-view-all" aria-pressed="false" title="ทุกคนในผัง">ทั้งหมด</button>
+  </span>
+  <span class="seg" role="group" aria-label="ทิศทางผัง">
+    <button id="btn-dir-tb" aria-pressed="true" title="รุ่นเรียงจากบนลงล่าง">⬇ บนลงล่าง</button>
+    <button id="btn-dir-lr" aria-pressed="false" title="รุ่นเรียงจากซ้ายไปขวา">➡ ซ้ายไปขวา</button>
+  </span>
+  <span class="search">
+    <input id="search" type="search" placeholder="🔍 ค้นหาชื่อ" autocomplete="off" aria-label="ค้นหาชื่อ" title="พิมพ์ชื่อแล้วกด Enter (กดซ้ำ = คนถัดไป)">
+    <span id="search-count" aria-live="polite"></span>
+  </span>
+  <span class="spacer"></span>
+  <details id="file-menu" class="dropdown">
+    <summary>ไฟล์ ▾</summary>
+    <div class="dd-list">
+      <button id="btn-export" title="ดาวน์โหลดข้อมูลทั้งหมดเป็นไฟล์ (ควรทำเป็นระยะ)">💾 Export JSON</button>
+      <button id="btn-import" title="ต้องใส่รหัสผ่าน">📂 Import JSON 🔒</button>
+      <hr>
+      <button id="btn-image" title="บันทึกผังที่แสดงอยู่ทั้งผังเป็นรูป PNG">🖼️ บันทึกเป็นรูป</button>
+      <button id="btn-print" title="พิมพ์ผังที่แสดงอยู่ให้พอดีหน้า A4">🖨️ พิมพ์</button>
+      <hr>
+      <button id="btn-restore" title="ชุดสำรองอัตโนมัติ 5 ชุดล่าสุด · ต้องใส่รหัสผ่าน">♻️ กู้คืน… 🔒</button>
+      <hr>
+      <button id="btn-sample" title="ครอบครัวตัวอย่าง 17 คน 3 รุ่น · ต้องใส่รหัสผ่าน">โหลดตัวอย่าง 🔒</button>
+      <button id="btn-sample-big" title="ครอบครัวตัวอย่าง 60 คน 5 รุ่น: ทวด ปู่ย่าตายาย ลุงป้าน้าอา ลูกพี่ลูกน้อง แต่งงานใหม่ · ต้องใส่รหัสผ่าน">ตัวอย่างใหญ่ 🔒</button>
+      <hr>
+      <button id="btn-reset" class="danger" title="ต้องใส่รหัสผ่าน">เริ่มใหม่ 🔒</button>
+    </div>
+  </details>
+  <input id="file-import" type="file" accept=".json,application/json" hidden>
+</header>
+
+<div id="alert" role="alert" hidden><span id="alert-msg"></span><span id="alert-actions"></span></div>
+
+<main id="board">
+  <div id="world">
+    <svg id="links" width="1" height="1"></svg>
+    <div id="cards"></div>
+  </div>
+  <div id="empty" hidden>
+    <p>ยังไม่มีใครในผัง</p>
+    <button id="btn-start" class="primary">เริ่มด้วยคนแรก</button>
+  </div>
+  <div id="hint">ลากพื้นหลังเพื่อเลื่อน · ล้อเมาส์เพื่อซูม · คลิกการ์ด = ⭐ ดูผังของคนนั้น · คลิกขวา = เพิ่ม/แก้ไข/ลบ/ย้ายพี่น้อง · Ctrl+Z = เลิกทำ</div>
+  <div id="toast" hidden></div>
+</main>
+
+<div id="menu" hidden></div>
+
+<dialog id="dlg">
+  <form id="form" method="dialog">
+    <h3 id="form-title"></h3>
+    <label>ชื่อ <input id="f-name" required maxlength="80" autocomplete="off"></label>
+    <label>เพศ
+      <select id="f-gender"><option value="M">ชาย</option><option value="F">หญิง</option></select>
+    </label>
+    <div class="row2">
+      <label>ปีเกิด (ค.ศ.) <input id="f-birth" inputmode="numeric" placeholder="เช่น 1960"></label>
+      <label>ปีตาย <input id="f-death" inputmode="numeric" placeholder="ยังอยู่ = เว้นว่าง"></label>
+    </div>
+    <div id="f-order-row" class="order-row" hidden title="ลำดับในพี่น้องพ่อแม่เดียวกัน (คนโตอยู่ซ้าย) ไม่ต้องรู้ปีเกิด">
+      <label for="f-order">ลูกคนที่</label>
+      <select id="f-order"></select>
+      <span>จาก <span id="f-order-count"></span> คน</span>
+    </div>
+    <p id="f-order-warn" class="warn" hidden></p>
+    <div class="photo-row">
+      <img id="f-photo-preview" alt="" hidden>
+      <label>รูป (ไม่บังคับ) <input id="f-photo" type="file" accept="image/*"></label>
+      <button type="button" id="f-photo-clear" hidden>ลบรูป</button>
+    </div>
+    <label>หมายเหตุ <textarea id="f-note" rows="2" maxlength="300"></textarea></label>
+    <p id="form-error" class="error" hidden></p>
+    <div class="actions">
+      <button type="button" id="f-cancel">ยกเลิก</button>
+      <button type="submit" class="primary">บันทึก</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-broken">
+  <h3>⚠️ เปิดข้อมูลที่บันทึกไว้ไม่ได้</h3>
+  <p>ข้อมูลผังในเบราว์เซอร์นี้เสียหายหรืออ่านไม่ได้ จึงยังไม่ได้เปิดขึ้นมา<br><small>สาเหตุ: <span id="broken-reason"></span></small></p>
+  <p id="broken-saved">ระบบเก็บสำเนาข้อมูลเดิมไว้ให้แล้วโดยไม่แก้ไขอะไร (ชื่อ <code id="broken-key"></code>) — ควรดาวน์โหลดเก็บเป็นไฟล์ไว้ และเปิดดูภายหลังได้ที่ ไฟล์ → กู้คืน</p>
+  <p id="broken-unsaved" class="error">ที่เก็บในเบราว์เซอร์เต็ม จึงเก็บสำเนาไว้ให้ไม่ได้ — กรุณาดาวน์โหลดเก็บไว้ก่อน ระบบจะยังไม่บันทึกทับข้อมูลเดิมจนกว่าจะดาวน์โหลด</p>
+  <p id="broken-backups" hidden>มีชุดสำรองอัตโนมัติจากครั้งก่อน <span id="broken-backups-n"></span> ชุด — กด "กู้คืนจากชุดสำรอง" เพื่อเลือก</p>
+  <div class="actions">
+    <button type="button" id="broken-download" class="primary">ดาวน์โหลดข้อมูลเดิม</button>
+    <button type="button" id="broken-restore" title="ต้องใส่รหัสผ่าน" hidden>กู้คืนจากชุดสำรอง… 🔒</button>
+    <button type="button" id="broken-close">เริ่มผังใหม่</button>
+  </div>
+</dialog>
+
+<dialog id="dlg-restore">
+  <h3>♻️ กู้คืน</h3>
+  <p class="muted">ชุดสำรองอัตโนมัติ 5 ชุดล่าสุดในเบราว์เซอร์นี้ (การแก้ที่ห่างกันไม่ถึง 1 นาทีรวมเป็นชุดเดียว) · กู้คืนแล้วยังกด ↶ เลิกทำได้</p>
+  <ul id="restore-list" class="restore-list"></ul>
+  <div id="restore-broken-wrap" hidden>
+    <h4>ข้อมูลที่เคยเปิดไม่ได้ (เก็บไว้ให้ดาวน์โหลด)</h4>
+    <ul id="restore-broken" class="restore-list"></ul>
+  </div>
+  <div class="actions"><button type="button" id="restore-close">ปิด</button></div>
+</dialog>
+
+<dialog id="dlg-lock">
+  <form id="lock-form" method="dialog">
+    <h3>🔒 ใส่รหัสผ่าน</h3>
+    <p class="muted">ต้องใส่รหัสผ่านก่อน: <strong id="lock-what"></strong></p>
+    <label>รหัสผ่าน <input id="lock-input" type="password" autocomplete="off"></label>
+    <p id="lock-error" class="error" hidden></p>
+    <div class="actions">
+      <button type="button" id="lock-cancel">ยกเลิก</button>
+      <button type="submit" class="primary">ตกลง</button>
+    </div>
+  </form>
+</dialog>
+
+<script>/* inlined: model.js */
+// model.js — โมเดลข้อมูลผังครอบครัว (pure JS: ไม่มี DOM, ไม่มี library)
+// people:   { [id]: { id, name, gender: "M"|"F", birth, death, note, photo? } }   photo = data:image/... (ไม่บังคับ)
+// families: { [id]: { id, partners: [idA, idB?], children: [id, ...] } }
+//   children เรียงตามลำดับพี่น้อง: ตัวแรก = คนโต (อยู่ซ้าย/บนในผัง) ผู้ใช้จัดเองได้ ไม่ต้องรู้ปีเกิด
+// siblingOrder: 'manual' = children เป็นลำดับพี่น้องแล้ว — ข้อมูลเก่าที่ไม่มี key นี้ (children = ลำดับที่เพิ่ม
+//   แล้ว layout เรียงตามปีเกิดเอง) ต้องผ่าน migrateSiblingOrder ครั้งเดียวก่อนใช้
+// "family" = 1 คู่สมรส + ลูก → แต่งงานหลายครั้งได้ และการเพิ่มพ่อ/แม่ = เติมครอบครัวที่คนนั้นเป็นลูก
+
+var SIBLING_ORDER = 'manual';
+
+function createTree(rootData) {
+  var tree = { version: 1, siblingOrder: SIBLING_ORDER, people: {}, families: {}, rootId: null };
+  tree.rootId = addPerson(tree, rootData);
+  return tree;
+}
+
+// ตรวจข้อมูลคน แล้วคืนค่าที่ทำความสะอาดแล้ว (ไม่แก้ tree)
+function checkPerson(data) {
+  var d = data || {};
+  var name = typeof d.name === 'string' ? d.name.trim() : '';
+  if (!name) throw new Error('ต้องใส่ชื่อ');
+  if (d.gender !== 'M' && d.gender !== 'F') throw new Error('เพศต้องเป็น M หรือ F');
+  var birth = checkYear(d.birth, 'ปีเกิด');
+  var death = checkYear(d.death, 'ปีตาย');
+  if (birth !== null && death !== null && death < birth) throw new Error('ปีตายต้องไม่น้อยกว่าปีเกิด');
+  var norm = {
+    name: name,
+    gender: d.gender,
+    birth: birth,
+    death: death,
+    note: typeof d.note === 'string' ? d.note.trim() : ''
+  };
+  var photo = checkPhoto(d.photo);
+  if (photo) norm.photo = photo;   // ไม่มีรูป = ไม่มี key photo เลย (ข้อมูลเดิมไม่เปลี่ยน)
+  return norm;
+}
+
+// รูปบนการ์ด (ไม่บังคับ): ต้องเป็น data URL ของรูป เช่น "data:image/jpeg;base64,..." — ว่าง/null = ไม่มีรูป
+var PHOTO_MAX_CHARS = 200000;   // รูปที่ย่อเหลือ 160px เป็น JPEG ปกติไม่ถึง 20,000 ตัวอักษร
+function checkPhoto(value) {
+  if (value === undefined || value === null || value === '') return null;
+  if (typeof value !== 'string' || !/^data:image\/[a-z0-9.+-]+[;,]/i.test(value)) throw new Error('รูปต้องเป็น data:image/ URL');
+  if (value.length > PHOTO_MAX_CHARS) throw new Error('รูปใหญ่เกินไป');
+  return value;
+}
+
+function checkYear(value, label) {
+  if (value === null || value === undefined || value === '') return null;
+  var n = Number(value);
+  if (!Number.isInteger(n) || n < 1 || n > 9999) throw new Error(label + 'ไม่ถูกต้อง');
+  return n;
+}
+
+function nextId(map, prefix) {
+  var n = Object.keys(map).length + 1;
+  while (map[prefix + n]) n++;
+  return prefix + n;
+}
+
+function insertPerson(tree, norm) {
+  var id = nextId(tree.people, 'p');
+  tree.people[id] = Object.assign({ id: id }, norm);
+  return id;
+}
+
+function insertFamily(tree, partners, children) {
+  var id = nextId(tree.families, 'f');
+  tree.families[id] = { id: id, partners: partners, children: children || [] };
+  return tree.families[id];
+}
+
+function requirePerson(tree, id) {
+  if (!tree.people[id]) throw new Error('ไม่พบคนนี้ในผัง: ' + id);
+}
+
+// เพิ่มคนเข้าผังโดยยังไม่ผูกความสัมพันธ์ (คืน id ของคนใหม่)
+function addPerson(tree, data) {
+  return insertPerson(tree, checkPerson(data));
+}
+
+// ครอบครัวที่คนนี้เป็นลูก (ได้แค่ครอบครัวเดียว) หรือ null
+function parentFamilyOf(tree, personId) {
+  return Object.values(tree.families).find(f => f.children.indexOf(personId) >= 0) || null;
+}
+
+// ครอบครัวทั้งหมดที่คนนี้เป็นคู่สมรส
+function spouseFamiliesOf(tree, personId) {
+  return Object.values(tree.families).filter(f => f.partners.indexOf(personId) >= 0);
+}
+
+// เพิ่มคู่สมรส คืน id ของคู่ใหม่
+// ถ้ามีครอบครัวที่ยังมีคู่แค่คนเดียว (เช่น เพิ่มลูกไว้ก่อน) จะเติมคู่ลงไปในครอบครัวนั้น ไม่สร้างใหม่
+function addSpouse(tree, personId, data) {
+  requirePerson(tree, personId);
+  var norm = checkPerson(data);
+  var solo = spouseFamiliesOf(tree, personId).find(f => f.partners.length === 1);
+  var spouseId = insertPerson(tree, norm);
+  if (solo) solo.partners.push(spouseId);
+  else insertFamily(tree, [personId, spouseId]);
+  return spouseId;
+}
+
+// เพิ่มลูก คืน id ของลูกใหม่
+// ส่ง spouseId เพื่อระบุว่าลูกเกิดกับใคร; ไม่ส่งและมีคู่สมรสหลายคน → ลูกอยู่กับคู่ล่าสุด (ครอบครัวที่สร้างทีหลังสุด)
+// ลำดับพี่น้อง: มีปีเกิด → แทรกตามปีเกิดเทียบกับพี่น้องที่มีปี (ดู birthInsertIndex), ไม่มีปีเกิด → ต่อท้าย (น้องคนเล็ก)
+function addChild(tree, personId, data, spouseId) {
+  requirePerson(tree, personId);
+  var norm = checkPerson(data);
+  var fams = spouseFamiliesOf(tree, personId);
+  var fam;
+  if (spouseId) {
+    fam = fams.find(f => f.partners.indexOf(spouseId) >= 0);
+    if (!fam) throw new Error('ไม่พบครอบครัวของคู่สมรสคนนี้');
+  } else if (fams.length === 0) {
+    fam = insertFamily(tree, [personId]);
+  } else {
+    fam = fams[fams.length - 1];
+  }
+  var childId = insertPerson(tree, norm);
+  fam.children.splice(birthInsertIndex(tree, fam.children, norm.birth), 0, childId);
+  return childId;
+}
+
+// เพิ่มพ่อหรือแม่ (ดูจากเพศ M/F) คืน id ของพ่อ/แม่ใหม่
+// ตรวจทั้งหมดก่อนเพิ่มคน ถ้าผิดกติกาจะไม่มีอะไรเปลี่ยนในผัง
+function addParent(tree, personId, data) {
+  requirePerson(tree, personId);
+  var norm = checkPerson(data);
+  var fam = parentFamilyOf(tree, personId);
+  if (!fam) {
+    var parentId = insertPerson(tree, norm);
+    insertFamily(tree, [parentId], [personId]);
+    return parentId;
+  }
+  if (fam.partners.length >= 2) throw new Error('มีพ่อและแม่ครบแล้ว');
+  var sameGender = fam.partners.some(pid => tree.people[pid].gender === norm.gender);
+  if (sameGender) throw new Error('มี' + (norm.gender === 'M' ? 'พ่อ' : 'แม่') + 'แล้ว');
+  var id = insertPerson(tree, norm);
+  fam.partners.push(id);
+  return id;
+}
+
+// แก้ข้อมูลคน (patch เฉพาะฟิลด์ที่ส่งมา) คืนคนที่แก้แล้ว
+function updatePerson(tree, id, patch) {
+  requirePerson(tree, id);
+  var merged = Object.assign({}, tree.people[id]);
+  // ฟิลด์ที่เป็น undefined = ไม่แก้ (เช่น photo: undefined ต้องไม่ลบรูปเดิม; ลบรูปให้ส่ง '' หรือ null)
+  Object.keys(patch || {}).forEach(k => { if (patch[k] !== undefined) merged[k] = patch[k]; });
+  var norm = checkPerson(merged);
+  tree.people[id] = Object.assign({ id: id }, norm);
+  return tree.people[id];
+}
+
+// ลบคน และเอา id นี้ออกจากทุกครอบครัว (ครอบครัวที่ว่างทั้งคู่และลูกจะถูกลบด้วย)
+// ถ้าลบคนหลัก (rootId) คนหลักจะย้ายไปญาติที่ใกล้สุด: คู่สมรส → ลูก → พ่อแม่ → พี่น้อง → คนอื่นที่เหลือ
+function removePerson(tree, id) {
+  requirePerson(tree, id);
+  var near = null;
+  if (tree.rootId === id) {
+    var cand = [];
+    spouseFamiliesOf(tree, id).forEach(f => { cand = cand.concat(f.partners); });
+    spouseFamiliesOf(tree, id).forEach(f => { cand = cand.concat(f.children); });
+    var pf = parentFamilyOf(tree, id);
+    if (pf) cand = cand.concat(pf.partners, pf.children);
+    near = cand.find(p => p !== id && tree.people[p]) || null;
+  }
+  delete tree.people[id];
+  Object.keys(tree.families).forEach(fid => {
+    var f = tree.families[fid];
+    f.partners = f.partners.filter(p => p !== id);
+    f.children = f.children.filter(c => c !== id);
+    if (f.partners.length === 0 && f.children.length === 0) delete tree.families[fid];
+  });
+  if (tree.rootId === id) {
+    var rest = Object.keys(tree.people);
+    tree.rootId = near || (rest.length ? rest[0] : null);
+  }
+}
+
+// ---------- ลำดับพี่น้อง ----------
+function hasYear(v) { return typeof v === 'number'; }
+
+// ตำแหน่งที่จะแทรกลูกใหม่ที่เกิดปี birth ลงใน children (ลำดับปัจจุบัน ซึ่งผู้ใช้อาจจัดเองไว้)
+//   ก่อนพี่น้องคนแรกที่เกิดทีหลัง → ถ้าไม่มี ต่อหลังคนสุดท้ายที่มีปีเกิด (ปีเท่ากัน = ต่อหลัง)
+//   ไม่รู้ปีของลูกใหม่ หรือไม่มีพี่น้องคนไหนรู้ปีเลย → ต่อท้าย
+function birthInsertIndex(tree, children, birth) {
+  if (!hasYear(birth)) return children.length;
+  var lastBefore = -1;
+  for (var i = 0; i < children.length; i++) {
+    var b = tree.people[children[i]] ? tree.people[children[i]].birth : null;
+    if (!hasYear(b)) continue;
+    if (b > birth) return i;
+    lastBefore = i;
+  }
+  return lastBefore >= 0 ? lastBefore + 1 : children.length;
+}
+
+// กฎเดิม (ก่อนจัดลำดับเองได้): มีปีเกิดเรียงตามปี, ไม่รู้ปีไว้ท้าย, ปีเท่ากันตามลำดับเดิม
+function legacyChildOrder(tree, children) {
+  return children
+    .map(function (c, i) { return { id: c, i: i, birth: tree.people[c] ? tree.people[c].birth : null }; })
+    .sort(function (a, b) {
+      var ka = hasYear(a.birth), kb = hasYear(b.birth);
+      if (ka !== kb) return ka ? -1 : 1;
+      return (ka ? a.birth - b.birth : 0) || a.i - b.i;
+    })
+    .map(function (k) { return k.id; });
+}
+
+// เรียง children ทุกครอบครัวด้วยกฎเดิม คืนจำนวนครอบครัวที่ลำดับเปลี่ยน
+function normalizeChildOrder(tree) {
+  var changed = 0;
+  Object.keys(tree.families).forEach(function (fid) {
+    var f = tree.families[fid];
+    var next = legacyChildOrder(tree, f.children);
+    if (next.join('\n') !== f.children.join('\n')) { f.children = next; changed++; }
+  });
+  return changed;
+}
+
+// ข้อมูลเก่า (ไม่มี siblingOrder) → เรียงตามกฎเดิมครั้งเดียว ผังจึงหน้าตาเหมือนเดิมทุกจุด แล้วใส่ key
+// ข้อมูลที่มี key แล้วไม่แตะ (ลำดับที่ผู้ใช้จัดเองต้องอยู่ครบ) — เรียกซ้ำได้ คืน tree เดิม
+function migrateSiblingOrder(tree) {
+  if (!tree || !tree.families || tree.siblingOrder === SIBLING_ORDER) return tree;
+  normalizeChildOrder(tree);
+  tree.siblingOrder = SIBLING_ORDER;
+  return tree;
+}
+
+// ตำแหน่งในพี่น้อง: { familyId, index (0 = คนโต), count } หรือ null ถ้ายังไม่มีพ่อแม่ในผัง
+function siblingPosition(tree, id) {
+  var f = parentFamilyOf(tree, id);
+  return f ? { familyId: f.id, index: f.children.indexOf(id), count: f.children.length } : null;
+}
+
+// ย้ายไปเป็นลูกคนที่ index (0 = คนโต, เกินช่วงจะถูกจำกัดให้อยู่ในช่วง) คืน true ถ้าลำดับเปลี่ยน
+function setChildIndex(tree, id, index) {
+  requirePerson(tree, id);
+  var f = parentFamilyOf(tree, id);
+  if (!f || typeof index !== 'number' || isNaN(index)) return false;
+  var from = f.children.indexOf(id);
+  var to = Math.max(0, Math.min(f.children.length - 1, Math.round(index)));
+  if (to === from) return false;
+  f.children.splice(from, 1);
+  f.children.splice(to, 0, id);
+  return true;
+}
+
+// ย้ายทีละตำแหน่ง: delta -1 = เป็นพี่ (ไปทางคนโต), +1 = เป็นน้อง — อยู่สุดแล้วคืน false ไม่มีอะไรเปลี่ยน
+function moveChild(tree, id, delta) {
+  var pos = siblingPosition(tree, id);
+  if (!pos) { requirePerson(tree, id); return false; }
+  return setChildIndex(tree, id, pos.index + delta);
+}
+
+// คู่พี่น้องที่ลำดับขัดกับปีเกิด (คนที่อยู่ก่อนเกิดทีหลัง ปีเท่ากันไม่นับ) เฉพาะคู่ที่มีคนนี้
+//   override = { index, birth } ใช้ตำแหน่ง/ปีเกิดที่ยังไม่บันทึก (เช่น ค่าในฟอร์ม)
+//   คืน [{ before: idที่อยู่ก่อน, after: idที่อยู่หลัง }] เรียงตามลำดับในพี่น้อง
+function birthOrderConflicts(tree, id, override) {
+  var f = parentFamilyOf(tree, id);
+  if (!f) return [];
+  var o = override || {};
+  var order = f.children.filter(function (c) { return c !== id; });
+  var at = typeof o.index === 'number' && !isNaN(o.index) ? o.index : f.children.indexOf(id);
+  order.splice(Math.max(0, Math.min(order.length, at)), 0, id);
+  function birthOf(c) {
+    if (c === id && o.birth !== undefined) return o.birth;
+    return tree.people[c] ? tree.people[c].birth : null;
+  }
+  var me = birthOf(id), mine = order.indexOf(id), out = [];
+  if (!hasYear(me)) return out;
+  order.forEach(function (c, i) {
+    if (c === id || !hasYear(birthOf(c))) return;
+    if (i < mine && birthOf(c) > me) out.push({ before: c, after: id });
+    if (i > mine && birthOf(c) < me) out.push({ before: id, after: c });
+  });
+  return out;
+}
+
+// ผังเฉพาะของคนหลัก (ไม่แก้ tree เดิม): คืน tree ใหม่ที่มีแค่
+//   คนหลัก + บรรพบุรุษทุกรุ่น (พ่อแม่ ปู่ย่าตายาย ...)
+//   + พี่น้องของคนหลักและของบรรพบุรุษทุกคน (ลุง ป้า น้า อา ...) พร้อมคู่สมรสของพี่น้องเหล่านั้น
+//   + คู่สมรส + ลูกหลานทุกรุ่นของคนหลัก (พร้อมคู่ของลูกหลาน)
+// ไม่รวม: ลูกของพี่น้อง (หลาน, ลูกพี่ลูกน้อง), ญาติฝั่งคู่สมรส (พ่อแม่ของภรรยา ฯลฯ)
+//   — ตั้งคนนั้นเป็นคนหลักเพื่อดูสายของเขา หรือกด "ทั้งหมด"
+// ครอบครัวที่ไม่เหลือพ่อ/แม่ในผังจะถูกตัดออก (ไม่มีเส้นให้วาด)
+function focusTree(tree, mainId) {
+  if (!tree.people[mainId]) return tree;
+  var fams = Object.values(tree.families);
+  var parentFam = {}, spouseFams = {};
+  fams.forEach(f => {
+    f.children.forEach(c => { parentFam[c] = f; });
+    f.partners.forEach(p => {
+      if (!spouseFams[p]) spouseFams[p] = [];
+      spouseFams[p].push(f);
+    });
+  });
+  var keep = {};
+  keep[mainId] = true;
+
+  // สายตรง = คนหลัก + บรรพบุรุษ: ไล่ขึ้นทางพ่อและแม่
+  var line = [mainId];
+  for (var i = 0; i < line.length; i++) {
+    var pf = parentFam[line[i]];
+    if (pf) pf.partners.forEach(p => { if (!keep[p]) { keep[p] = true; line.push(p); } });
+  }
+  var inLine = {};
+  line.forEach(id => { inLine[id] = true; });
+  // พี่น้อง (พ่อแม่เดียวกัน) ของทุกคนในสายตรง + คู่สมรสของพี่น้อง
+  line.forEach(id => {
+    if (!parentFam[id]) return;
+    parentFam[id].children.forEach(c => {
+      keep[c] = true;
+      if (inLine[c]) return; // คู่ของคนในสายตรงไม่เพิ่มตรงนี้ (เช่น ภรรยาคนที่สองของปู่)
+      (spouseFams[c] || []).forEach(f => f.partners.forEach(p => { keep[p] = true; }));
+    });
+  });
+  // คู่สมรส + ลูกหลานของคนหลัก
+  var down = {};
+  var stack = [mainId];
+  while (stack.length) {
+    var id = stack.pop();
+    if (down[id]) continue;
+    down[id] = true;
+    (spouseFams[id] || []).forEach(f => {
+      f.partners.forEach(p => { keep[p] = true; });
+      f.children.forEach(c => { keep[c] = true; stack.push(c); });
+    });
+  }
+
+  var people = {}, families = {};
+  Object.keys(keep).forEach(id => { if (tree.people[id]) people[id] = tree.people[id]; });
+  fams.forEach(f => {
+    var partners = f.partners.filter(p => people[p]);
+    if (!partners.length) return;
+    families[f.id] = { id: f.id, partners: partners, children: f.children.filter(c => people[c]) };
+  });
+  return { version: tree.version, people: people, families: families, rootId: mainId };
+}
+
+// ตรวจความถูกต้องของผัง คืน array ของข้อความผิดพลาด (ว่าง = ถูกต้อง)
+function validate(tree) {
+  var errors = [];
+  if (!tree || typeof tree !== 'object' || !tree.people || !tree.families) {
+    return ['ข้อมูลไม่ถูกต้อง: ไม่มี people/families'];
+  }
+  var people = tree.people;
+  var families = tree.families;
+
+  Object.keys(people).forEach(id => {
+    var p = people[id];
+    if (!p || p.id !== id) errors.push('คน ' + id + ': id ไม่ตรงกับคีย์');
+    try { checkPerson(p); } catch (e) { errors.push('คน ' + id + ': ' + e.message); }
+  });
+
+  var childCount = {};
+  var parentsOf = {};
+  Object.keys(families).forEach(fid => {
+    var f = families[fid];
+    if (!f || f.id !== fid || !Array.isArray(f.partners) || !Array.isArray(f.children)) {
+      errors.push('ครอบครัว ' + fid + ': รูปแบบไม่ถูกต้อง');
+      return;
+    }
+    if (f.partners.length > 2) errors.push('ครอบครัว ' + fid + ': คู่สมรสเกิน 2 คน');
+    if (f.partners.length === 0 && f.children.length === 0) errors.push('ครอบครัว ' + fid + ' ว่าง');
+    if (new Set(f.partners).size !== f.partners.length) errors.push('ครอบครัว ' + fid + ': คู่สมรสซ้ำ');
+    if (new Set(f.children).size !== f.children.length) errors.push('ครอบครัว ' + fid + ': ลูกซ้ำ');
+    f.partners.forEach(pid => {
+      if (!people[pid]) errors.push('ครอบครัว ' + fid + ': ไม่พบคู่สมรส ' + pid);
+    });
+    f.children.forEach(cid => {
+      if (!people[cid]) errors.push('ครอบครัว ' + fid + ': ไม่พบลูก ' + cid);
+      if (f.partners.indexOf(cid) >= 0) errors.push('ครอบครัว ' + fid + ': ' + cid + ' เป็นทั้งคู่และลูก');
+      childCount[cid] = (childCount[cid] || 0) + 1;
+      parentsOf[cid] = (parentsOf[cid] || []).concat(f.partners);
+    });
+  });
+
+  Object.keys(childCount).forEach(cid => {
+    if (childCount[cid] > 1) errors.push('คน ' + cid + ' เป็นลูกมากกว่า 1 ครอบครัว');
+  });
+  if (tree.rootId !== null && !people[tree.rootId]) errors.push('rootId ' + tree.rootId + ' ไม่มีในผัง');
+
+  // วงจร: ใครเป็นบรรพบุรุษของตัวเอง
+  var state = {}; // 1 = กำลังไล่, 2 = ไล่เสร็จแล้ว
+  function hasCycle(id) {
+    if (state[id] === 1) return true;
+    if (state[id] === 2) return false;
+    state[id] = 1;
+    var cyc = (parentsOf[id] || []).some(hasCycle);
+    state[id] = 2;
+    return cyc;
+  }
+  Object.keys(people).forEach(id => {
+    if (hasCycle(id)) errors.push('คน ' + id + ' เป็นบรรพบุรุษของตัวเอง (วงจร)');
+  });
+
+  return errors;
+}
+
+// ---------- เลิกทำ / ทำซ้ำ ----------
+// snapshot = ผังทั้งผังเป็นข้อความ JSON (null = ผังว่าง) — คัดลอกขาด ไม่แชร์ object กับผังที่ใช้อยู่
+function snapshotTree(tree) { return tree ? JSON.stringify(tree) : null; }
+function restoreSnapshot(snap) { return snap === null || snap === undefined ? null : JSON.parse(snap); }
+
+// ประวัติการแก้ (สูงสุด max ขั้น): ก่อนแก้ผังให้ record(snapshot ก่อนแก้, ชื่อการแก้)
+//   undo(snapshot ปัจจุบัน) / redo(snapshot ปัจจุบัน) คืน { state, label } ของสถานะที่ต้องกลับไป หรือ null ถ้าไม่มี
+function createHistory(max) {
+  var limit = max || 50;
+  var past = [], future = [];
+  return {
+    record: function (before, label) {
+      past.push({ state: before, label: label || '' });
+      if (past.length > limit) past.shift();
+      future = [];
+    },
+    undo: function (current) {
+      if (!past.length) return null;
+      var e = past.pop();
+      future.push({ state: current, label: e.label });
+      return e;
+    },
+    redo: function (current) {
+      if (!future.length) return null;
+      var e = future.pop();
+      past.push({ state: current, label: e.label });
+      return e;
+    },
+    canUndo: function () { return past.length > 0; },
+    canRedo: function () { return future.length > 0; },
+    undoLabel: function () { return past.length ? past[past.length - 1].label : ''; },
+    redoLabel: function () { return future.length ? future[future.length - 1].label : ''; },
+    size: function () { return past.length; },
+    clear: function () { past = []; future = []; }
+  };
+}
+
+// ---------- ค้นหาชื่อ ----------
+// ทำชื่อให้เทียบกันได้: ไม่สนตัวพิมพ์เล็ก/ใหญ่และช่องว่าง, รวมรูปแบบอักขระที่พิมพ์ต่างกันแต่หน้าตาเหมือนกัน
+//   - NFKC: สระอำที่พิมพ์เป็นนิคหิต+สระอา ( ํ + า ) = อำ
+//   - วรรณยุกต์ที่พิมพ์ก่อนสระบน/ไม้ไต่คู้ (เช่น ่ + ี) สลับเป็นลำดับมาตรฐาน (ี + ่)
+function normalizeName(s) {
+  return String(s || '').normalize('NFKC').toLocaleLowerCase()
+    .replace(/[\s​-‍⁠﻿]+/g, '')
+    .replace(/([่-๋])([ัิ-ื็])/g, '$2$1');
+}
+
+// คืน id ของคนที่ชื่อตรงกับคำค้น เรียง: ตรงทั้งชื่อ → ขึ้นต้นด้วยคำค้น → มีคำค้นอยู่ในชื่อ (แต่ละกลุ่มเรียงตามชื่อ)
+function findPeople(tree, query) {
+  var q = normalizeName(query);
+  if (!q || !tree) return [];
+  var hits = [];
+  Object.keys(tree.people).forEach(function (id) {
+    var n = normalizeName(tree.people[id].name);
+    var at = n.indexOf(q);
+    if (at < 0) return;
+    hits.push({ id: id, rank: n === q ? 0 : at === 0 ? 1 : 2, name: tree.people[id].name });
+  });
+  hits.sort(function (a, b) { return a.rank - b.rank || a.name.localeCompare(b.name, 'th') || (a.id < b.id ? -1 : 1); });
+  return hits.map(function (h) { return h.id; });
+}
+
+if (typeof module !== 'undefined') {
+  module.exports = {
+    createTree, checkPerson, addPerson, addSpouse, addChild, addParent,
+    updatePerson, removePerson, parentFamilyOf, spouseFamiliesOf, focusTree, validate,
+    snapshotTree, restoreSnapshot, createHistory, normalizeName, findPeople, PHOTO_MAX_CHARS,
+    SIBLING_ORDER, birthInsertIndex, normalizeChildOrder, migrateSiblingOrder, siblingPosition, setChildIndex,
+    moveChild, birthOrderConflicts
+  };
+}
+
+</script>
+<script>/* inlined: layout.js */
+// layout.js — จัดวางผังครอบครัวอัตโนมัติ (pure JS: ไม่มี DOM, ไม่มี library)
+// computeLayout(tree, opts) -> { direction, nodes, links, families, width, height }
+//   opts.direction 'lr' = ผังซ้ายไปขวา (พิกัดทั้งหมดสลับแกนแล้ว: drop/child เป็นเส้นแนวนอน, bus และ couple เป็นแนวตั้ง)
+//   nodes:    [{ id, x, y, w, h, gen }]   x,y = มุมซ้ายบนของการ์ด
+//   links:    [{ x1, y1, x2, y2, kind, familyId, tone, childId? }]  kind = couple | drop | bus | child (childId เฉพาะ child)
+//   families: [{ id, anchorX, anchorY, tone, gen }]   gen = แถวของพ่อแม่
+//   tone = null ถ้าเส้นของครอบครัวไม่ทับครอบครัวอื่น, ตัวเลข 0,1,2... ถ้าทับ (ครอบครัวที่ทับกันได้เลขไม่ซ้ำกัน)
+//   เส้นของครอบครัวเดียวกันอยู่ติดกันใน links (couple, drop, bus, child ...)
+//
+// ขั้นตอน
+//   1. หารุ่น (gen) ด้วย BFS: คู่สมรส = รุ่นเดียวกัน, ลูก = +1, พ่อแม่ = -1
+//   2. จัดเป็นแถวตามรุ่น แต่ละแถวแบ่งเป็น "กลุ่ม" (คู่สมรสที่ติดกัน) ลำดับเริ่มต้นได้จาก DFS
+//   3. วนรอบลง/ขึ้นหลายรอบ: เรียงกลุ่มตามตำแหน่งที่อยากอยู่ (ใต้พ่อแม่ / เหนือลูก)
+//      แล้ววางแถวด้วย cluster merge ที่รักษาลำดับและระยะห่างขั้นต่ำ -> การ์ดไม่ซ้อนกันแน่นอน
+
+var LAYOUT_DEFAULTS = {
+  cardW: 150,
+  cardH: 64,
+  gap: 16,        // ระยะระหว่างคู่สมรสในกลุ่มเดียวกัน
+  groupGap: 40,   // ระยะระหว่างกลุ่ม
+  rowGap: 88,     // ระยะแนวตั้งระหว่างแถว
+  margin: 40,
+  sweeps: 8,      // จำนวนรอบ ลง+ขึ้น
+  reorderSweeps: 4, // ช่วงแรกที่ยอมสลับลำดับกลุ่ม หลังจากนั้นขยับ x อย่างเดียว
+  // ผังของคนหลัก: คู่ที่เป็นบรรพบุรุษของ rootId ทั้งสองคน (เช่น พ่อ–แม่) พี่น้องของคนซ้ายไปอยู่ทางซ้าย
+  // พี่น้องของคนขวาไปอยู่ทางขวา เส้นของสองครอบครัวจะไม่ทับกัน (พี่น้องยังเรียงตามลำดับพี่น้องในฝั่งของตัวเอง
+  // แต่พ่อ/แม่จะอยู่ด้านในติดคู่ของตัวเอง ไม่ใช่ตามลำดับ) — false = เรียงตามลำดับพี่น้องเคร่งครัดทุกคน
+  ancestorSides: false,
+  // ทิศของผัง: 'tb' = รุ่นเรียงจากบนลงล่าง, 'lr' = รุ่นเรียงจากซ้ายไปขวา (พี่น้อง/คู่สมรสเรียงลงในคอลัมน์)
+  direction: 'tb',
+  lrGap: 10,       // ซ้ายไปขวา: ระยะแนวตั้งระหว่างคู่สมรสในคอลัมน์
+  lrGroupGap: 24,  // ซ้ายไปขวา: ระยะแนวตั้งระหว่างกลุ่ม
+  lrRowGap: 110    // ซ้ายไปขวา: ระยะแนวนอนระหว่างคอลัมน์ (เส้นวิ่งในช่องนี้)
+};
+
+// สลับแกน x/y ของผลลัพธ์ (ใช้ทำผังซ้ายไปขวาจากผังบนลงล่าง)
+function transposeLayout(l) {
+  return {
+    direction: 'lr',
+    nodes: l.nodes.map(function (n) { return Object.assign({}, n, { x: n.y, y: n.x, w: n.h, h: n.w }); }),
+    links: l.links.map(function (k) { return Object.assign({}, k, { x1: k.y1, y1: k.x1, x2: k.y2, y2: k.x2 }); }),
+    families: l.families.map(function (f) { return Object.assign({}, f, { anchorX: f.anchorY, anchorY: f.anchorX }); }),
+    width: l.height,
+    height: l.width
+  };
+}
+
+function computeLayout(tree, opts) {
+  var o = Object.assign({}, LAYOUT_DEFAULTS, opts || {});
+  if (o.direction === 'lr') {
+    // จัดแบบบนลงล่างโดยสลับขนาดการ์ด (แกนพี่น้องใช้ความสูงการ์ด แกนรุ่นใช้ความกว้าง) แล้วสลับแกน
+    var tb = computeLayout(tree, Object.assign({}, o, {
+      direction: 'tb', cardW: o.cardH, cardH: o.cardW, gap: o.lrGap, groupGap: o.lrGroupGap, rowGap: o.lrRowGap
+    }));
+    return transposeLayout(tb);
+  }
+  var W = o.cardW, H = o.cardH;
+  var ids = Object.keys(tree.people);
+  if (!ids.length) return { direction: 'tb', nodes: [], links: [], families: [], width: 0, height: 0 };
+
+  // ---------- ดัชนี ----------
+  var fams = Object.keys(tree.families).map(function (k) { return tree.families[k]; });
+  var parentFam = {};
+  var spouseFams = {};
+  ids.forEach(function (id) { spouseFams[id] = []; });
+  fams.forEach(function (f) {
+    f.partners.forEach(function (p) { if (spouseFams[p]) spouseFams[p].push(f); });
+    f.children.forEach(function (c) { if (tree.people[c]) parentFam[c] = f; });
+  });
+  function livePartners(f) { return f.partners.filter(function (p) { return tree.people[p]; }); }
+
+  // ลูกของแต่ละครอบครัว ตามลำดับพี่น้องใน children (คนโตอยู่ซ้าย) — ผู้ใช้จัดลำดับเอง ไม่ได้เรียงตามปีเกิด
+  // (ข้อมูลเก่าถูกเรียงตามปีเกิดครั้งเดียวตอนโหลดด้วย migrateSiblingOrder ใน model.js)
+  var kidsOf = {};
+  fams.forEach(function (f) {
+    kidsOf[f.id] = f.children.filter(function (c) { return tree.people[c]; });
+  });
+  function liveChildren(f) { return kidsOf[f.id]; }
+
+  // สายตรง = rootId + บรรพบุรุษ (ใช้เมื่อ ancestorSides)
+  var line = {};
+  if (o.ancestorSides && tree.rootId && tree.people[tree.rootId]) {
+    var up = [tree.rootId];
+    line[tree.rootId] = true;
+    for (var u = 0; u < up.length; u++) {
+      if (!parentFam[up[u]]) continue;
+      livePartners(parentFam[up[u]]).forEach(function (p) {
+        if (!line[p]) { line[p] = true; up.push(p); }
+      });
+    }
+  }
+
+  // ---------- 1. หารุ่น ----------
+  var gen = {};
+  function bfs(start) {
+    gen[start] = 0;
+    var queue = [start];
+    while (queue.length) {
+      var p = queue.shift();
+      var visit = function (q, g) {
+        if (tree.people[q] && gen[q] === undefined) { gen[q] = g; queue.push(q); }
+      };
+      spouseFams[p].forEach(function (f) {
+        livePartners(f).forEach(function (q) { visit(q, gen[p]); });
+        liveChildren(f).forEach(function (c) { visit(c, gen[p] + 1); });
+      });
+      if (parentFam[p]) livePartners(parentFam[p]).forEach(function (q) { visit(q, gen[p] - 1); });
+    }
+  }
+  if (tree.rootId && tree.people[tree.rootId]) bfs(tree.rootId);
+  ids.forEach(function (id) { if (gen[id] === undefined) bfs(id); });
+  var minGen = Math.min.apply(null, ids.map(function (id) { return gen[id]; }));
+  ids.forEach(function (id) { gen[id] -= minGen; });
+  var rowCount = Math.max.apply(null, ids.map(function (id) { return gen[id]; })) + 1;
+
+  // ---------- 2. ลำดับเริ่มต้น (DFS จากคนที่ไม่มีพ่อแม่ เริ่มจากรุ่นบนสุด) ----------
+  var rows = [];
+  for (var r = 0; r < rowCount; r++) rows.push([]);
+  var seen = {};
+  function dfs(p) {
+    if (seen[p]) return;
+    seen[p] = true;
+    rows[gen[p]].push(p);
+    spouseFams[p].forEach(function (f) {
+      livePartners(f).forEach(function (q) { if (!seen[q]) dfs(q); });
+    });
+    spouseFams[p].forEach(function (f) {
+      liveChildren(f).forEach(function (c) { dfs(c); });
+    });
+  }
+  ids.filter(function (id) { return !parentFam[id]; })
+    .sort(function (a, b) { return gen[a] - gen[b]; })
+    .forEach(dfs);
+  ids.forEach(dfs);
+
+  // กลุ่ม = คนในแถวเดียวกันที่เป็นคู่สมรสกัน เรียงเป็นสายตรง (คนที่มีคู่หลายคนอยู่ตรงกลาง)
+  function buildGroups(row) {
+    var inRow = {};
+    row.forEach(function (p) { inRow[p] = true; });
+    var adj = {};
+    row.forEach(function (p) { adj[p] = []; });
+    fams.forEach(function (f) {
+      var ps = livePartners(f).filter(function (p) { return inRow[p]; });
+      for (var i = 0; i < ps.length; i++) {
+        for (var j = 0; j < ps.length; j++) {
+          if (i !== j && adj[ps[i]].indexOf(ps[j]) < 0) adj[ps[i]].push(ps[j]);
+        }
+      }
+    });
+    var done = {};
+    var groups = [];
+    row.forEach(function (p) {
+      if (done[p]) return;
+      // หาสมาชิกทั้งกลุ่ม
+      var members = [];
+      var stack = [p];
+      done[p] = true;
+      while (stack.length) {
+        var cur = stack.pop();
+        members.push(cur);
+        adj[cur].forEach(function (y) { if (!done[y]) { done[y] = true; stack.push(y); } });
+      }
+      // เริ่มเดินจากปลายสาย (คนที่มีเพื่อนบ้านน้อยสุด)
+      members.sort(function (a, b) { return adj[a].length - adj[b].length || row.indexOf(a) - row.indexOf(b); });
+      var ordered = [];
+      var used = {};
+      (function walk(cur) {
+        if (used[cur]) return;
+        used[cur] = true;
+        ordered.push(cur);
+        adj[cur].forEach(walk);
+      })(members[0]);
+      groups.push(ordered);
+    });
+    return groups;
+  }
+  var rowGroups = rows.map(buildGroups);
+
+  // ---------- 3. ตำแหน่ง x ----------
+  var x = {}; // x ของมุมซ้ายการ์ด
+  function groupWidth(g) { return g.length * W + (g.length - 1) * o.gap; }
+  function center(p) { return x[p] + W / 2; }
+  function anchorOf(f) {
+    var ps = livePartners(f).filter(function (p) { return x[p] !== undefined; });
+    if (!ps.length) return null;
+    return ps.reduce(function (s, p) { return s + center(p); }, 0) / ps.length;
+  }
+  function mean(list) {
+    return list.length ? list.reduce(function (s, v) { return s + v; }, 0) / list.length : null;
+  }
+
+  // วางกลุ่มของแถวตามลำดับ ให้ใกล้ค่า desired (มุมซ้ายที่อยากได้) มากสุด โดยไม่ชนกัน
+  function solveRow(groups, desired) {
+    var stack = [];
+    groups.forEach(function (g, i) {
+      var s = groupWidth(g) + o.groupGap;
+      var c = { items: [i], offs: [0], sum: desired[i], n: 1, len: s, x: desired[i] };
+      while (stack.length && stack[stack.length - 1].x + stack[stack.length - 1].len > c.x) {
+        var prev = stack.pop();
+        c = {
+          items: prev.items.concat(c.items),
+          offs: prev.offs.concat(c.offs.map(function (off) { return off + prev.len; })),
+          sum: prev.sum + c.sum - c.n * prev.len,
+          n: prev.n + c.n,
+          len: prev.len + c.len
+        };
+        c.x = c.sum / c.n;
+      }
+      stack.push(c);
+    });
+    stack.forEach(function (c) {
+      c.items.forEach(function (gi, k) {
+        var left = c.x + c.offs[k];
+        groups[gi].forEach(function (p, j) { x[p] = left + j * (W + o.gap); });
+      });
+    });
+  }
+
+  // ตำแหน่งมุมซ้ายของกลุ่มที่ "อยากอยู่" — direction: 'down' ดูพ่อแม่, 'up' ดูลูก
+  function desiredLeft(g, direction) {
+    var wants = [];
+    g.forEach(function (p, j) {
+      var off = j * (W + o.gap) + W / 2;
+      if (direction === 'down') {
+        var pf = parentFam[p];
+        var a = pf ? anchorOf(pf) : null;
+        if (a !== null) wants.push(a - off);
+      } else {
+        spouseFams[p].forEach(function (f) {
+          var kids = liveChildren(f).filter(function (c) { return x[c] !== undefined; });
+          if (!kids.length) return;
+          var mine = livePartners(f).filter(function (q) { return g.indexOf(q) >= 0; });
+          var anchorOff = mean(mine.map(function (q) { return g.indexOf(q) * (W + o.gap) + W / 2; }));
+          wants.push(mean(kids.map(center)) - anchorOff);
+        });
+      }
+    });
+    var m = mean(wants);
+    return m === null ? x[g[0]] : m;
+  }
+
+  // จัดแถวเริ่มต้น: เรียงชิดซ้ายตามลำดับ
+  rowGroups.forEach(function (groups) {
+    solveRow(groups, groups.map(function () { return 0; }));
+  });
+
+  // ลำดับพี่น้องจากซ้ายไปขวาที่ต้องรักษา: ปกติ = ตามลำดับใน children
+  // ancestorSides: ถ้าลูกคนหนึ่งเป็นสายตรงและแต่งงานกับสายตรงอีกคนในกลุ่มเดียวกัน (พ่อ–แม่ของคนหลัก)
+  //   คนที่อยู่ซ้ายของกลุ่ม → พี่น้องทั้งหมดไปทางซ้าย, คนที่อยู่ขวาของกลุ่ม → พี่น้องไปทางขวา
+  function siblingChain(f, groups, groupOf) {
+    var kids = kidsOf[f.id];
+    for (var k = 0; k < kids.length; k++) {
+      var c = kids[k];
+      if (!line[c] || groupOf[c] === undefined) continue;
+      var g = groups[groupOf[c]];
+      if (!g.some(function (q) { return q !== c && line[q]; })) continue;
+      var others = kids.filter(function (q) { return q !== c; });
+      if (g[0] === c) return others.concat([c]);
+      if (g[g.length - 1] === c) return [c].concat(others);
+    }
+    return kids;
+  }
+
+  // ลำดับกลุ่มในแถว: เรียงตาม key (จุดกึ่งกลางที่อยากอยู่) แต่พี่น้องต้องเรียงตามลำดับพี่น้องจากซ้ายไปขวา
+  // ทำแบบ topological sort: ทุกรอบหยิบกลุ่มที่ key น้อยสุด จากกลุ่มที่พี่ในแถวนี้ถูกวางไปหมดแล้ว
+  // ถ้าเงื่อนไขขัดกันเอง (เช่น ไฟล์ import ที่พี่น้องสองบ้านแต่งงานไขว้กัน) ก็หยิบ key น้อยสุดไปเลย
+  function orderGroups(groups, key) {
+    var groupOf = {};
+    groups.forEach(function (g, i) { g.forEach(function (p) { groupOf[p] = i; }); });
+    var next = groups.map(function () { return []; });   // next[i] = กลุ่มของน้องที่ต้องอยู่ขวาของ i
+    var waiting = groups.map(function () { return 0; }); // จำนวนพี่ที่ยังไม่ถูกวาง
+    fams.forEach(function (f) {
+      var prev;
+      siblingChain(f, groups, groupOf).forEach(function (c) {
+        var gi = groupOf[c];
+        if (gi === undefined) return;
+        if (prev !== undefined && prev !== gi) { next[prev].push(gi); waiting[gi]++; }
+        prev = gi;
+      });
+    });
+    var order = [], placed = [];
+    while (order.length < groups.length) {
+      var pick = -1, fallback = -1;
+      for (var i = 0; i < groups.length; i++) {
+        if (placed[i]) continue;
+        if (fallback < 0 || key[i] < key[fallback]) fallback = i;
+        if (!waiting[i] && (pick < 0 || key[i] < key[pick])) pick = i;
+      }
+      if (pick < 0) pick = fallback;
+      placed[pick] = true;
+      order.push(pick);
+      next[pick].forEach(function (j) { waiting[j]--; });
+    }
+    return order;
+  }
+
+  function sweepRow(r, direction, reorder) {
+    var groups = rowGroups[r];
+    var want = groups.map(function (g) { return desiredLeft(g, direction); });
+    if (reorder) {
+      var idx = orderGroups(groups, groups.map(function (g, i) { return want[i] + groupWidth(g) / 2; }));
+      groups = idx.map(function (i) { return groups[i]; });
+      want = idx.map(function (i) { return want[i]; });
+      rowGroups[r] = groups;
+    }
+    solveRow(groups, want);
+  }
+
+  for (var it = 0; it < o.sweeps; it++) {
+    var reorder = it < o.reorderSweeps;
+    for (var rd = 1; rd < rowCount; rd++) sweepRow(rd, 'down', reorder);
+    for (var ru = rowCount - 2; ru >= 0; ru--) sweepRow(ru, 'up', reorder);
+  }
+
+  // ---------- ผลลัพธ์ ----------
+  var minX = Math.min.apply(null, ids.map(function (id) { return x[id]; }));
+  var maxX = Math.max.apply(null, ids.map(function (id) { return x[id]; }));
+  function rowY(g) { return o.margin + g * (H + o.rowGap); }
+
+  var nodes = ids.map(function (id) {
+    x[id] = x[id] - minX + o.margin;
+    return { id: id, x: x[id], y: rowY(gen[id]), w: W, h: H, gen: gen[id] };
+  });
+
+  var links = [];
+  var famOut = [];
+
+  // เส้นนอน (bus) ของครอบครัวที่ช่วงทับกันในแถวเดียวกัน ต้องอยู่คนละระดับ ไม่งั้นดูเหมือนลูกของอีกครอบครัว
+  var busSpans = [];
+  fams.forEach(function (f) {
+    var ps = livePartners(f).sort(function (a, b) { return x[a] - x[b]; });
+    var kids = liveChildren(f);
+    if (!ps.length || !kids.length) return;
+    var ax = ps.length >= 2 ? (center(ps[0]) + center(ps[ps.length - 1])) / 2 : center(ps[0]);
+    var xs = kids.map(center).concat([ax]);
+    busSpans.push({ id: f.id, row: gen[ps[0]], lo: Math.min.apply(null, xs), hi: Math.max.apply(null, xs),
+      ax: ax, kids: kids.map(center) });
+  });
+  var busLevel = {}, levelCount = {};
+  var tone = {}; // ครอบครัวที่เส้นทับ/ไขว้กับครอบครัวอื่น → สีของตัวเอง (= ระดับ bus จึงไม่ซ้ำกับครอบครัวที่ทับกัน)
+  var rows = {};
+  function spansMeet(s, t) { return s.lo <= t.hi && t.lo <= s.hi; }
+  function inSpan(v, t) { return v >= t.lo && v <= t.hi; }
+  // จำนวนจุดไขว้ถ้า a อยู่สูงกว่า b: เส้นลงหาลูกของ a ที่ตัดผ่าน bus ของ b + เส้นลงจากพ่อแม่ของ b ที่ตัดผ่าน bus ของ a
+  // (เช่น ครอบครัวลูกน้อยที่อยู่กลางช่วงของครอบครัวใหญ่ ถ้าอยู่บน = ลูกทุกคนตัดเส้นใหญ่, อยู่ล่าง = ตัดแค่เส้นเดียว)
+  function crossings(a, b) {
+    return a.kids.filter(function (v) { return inSpan(v, b); }).length + (inSpan(b.ax, a) ? 1 : 0);
+  }
+  busSpans.forEach(function (s) { (rows[s.row] = rows[s.row] || []).push(s); });
+  Object.keys(rows).forEach(function (r) {
+    // เรียงจากบนลงล่าง: ทุกคู่ที่ทับกันกำหนดว่าใครอยู่บน (ลำดับที่ไขว้น้อยกว่า; เท่ากัน → ช่วงกว้างอยู่บน)
+    // แล้วเรียงแบบ topological sort (ถ้าเงื่อนไขวนกันเอง เลือกตัวที่ยังมีคนต้องอยู่บนมันน้อยที่สุด)
+    var row = rows[r];
+    function wider(a, b) { return (b.hi - b.lo) - (a.hi - a.lo) || (a.lo - b.lo); }
+    var below = row.map(function () { return []; }), waiting = row.map(function () { return 0; });
+    row.forEach(function (a, i) {
+      row.forEach(function (b, j) {
+        if (j <= i || !spansMeet(a, b)) return;
+        var d = crossings(a, b) - crossings(b, a) || wider(a, b);
+        var up = d < 0 ? i : j, down = d < 0 ? j : i;
+        below[up].push(down); waiting[down]++;
+      });
+    });
+    var order = [], done = [];
+    while (order.length < row.length) {
+      var pick = -1;
+      for (var k = 0; k < row.length; k++) {
+        if (done[k]) continue;
+        if (pick < 0 || waiting[k] < waiting[pick] || (waiting[k] === waiting[pick] && wider(row[k], row[pick]) < 0)) pick = k;
+      }
+      done[pick] = true;
+      order.push(row[pick]);
+      below[pick].forEach(function (j) { waiting[j]--; });
+    }
+    // ระดับ = ต่ำกว่าทุกครอบครัวที่ทับกันและถูกวางไปแล้ว (ระดับ 0 = ใกล้แถวพ่อแม่ที่สุด)
+    var levels = 0;
+    order.forEach(function (s, i) {
+      var L = 0;
+      for (var j = 0; j < i; j++) if (spansMeet(s, order[j])) L = Math.max(L, busLevel[order[j].id] + 1);
+      busLevel[s.id] = L;
+      levels = Math.max(levels, L + 1);
+    });
+    levelCount[r] = levels;
+    rows[r].forEach(function (s) {
+      if (rows[r].some(function (t) { return t !== s && spansMeet(s, t); })) tone[s.id] = busLevel[s.id];
+    });
+  });
+
+  fams.forEach(function (f) {
+    var ps = livePartners(f).sort(function (a, b) { return x[a] - x[b]; });
+    var kids = liveChildren(f);
+    if (!ps.length) return;
+    var py = rowY(gen[ps[0]]);
+    var midY = py + H / 2;
+    var ax, startY;
+    if (ps.length >= 2) {
+      for (var i = 0; i + 1 < ps.length; i++) {
+        links.push({ x1: x[ps[i]] + W, y1: midY, x2: x[ps[i + 1]], y2: midY, kind: 'couple', familyId: f.id });
+      }
+      ax = (center(ps[0]) + center(ps[ps.length - 1])) / 2;
+      startY = midY;
+    } else {
+      ax = center(ps[0]);
+      startY = py + H;
+    }
+    var t = tone[f.id] === undefined ? null : tone[f.id];
+    famOut.push({ id: f.id, anchorX: ax, anchorY: midY, tone: t, gen: gen[ps[0]] });
+    if (!kids.length) return;
+    var busY = py + H + o.rowGap * (busLevel[f.id] + 1) / (levelCount[gen[ps[0]]] + 1);
+    var xs = kids.map(center).concat([ax]);
+    links.push({ x1: ax, y1: startY, x2: ax, y2: busY, kind: 'drop', familyId: f.id, tone: t });
+    links.push({ x1: Math.min.apply(null, xs), y1: busY, x2: Math.max.apply(null, xs), y2: busY, kind: 'bus', familyId: f.id, tone: t });
+    kids.forEach(function (c) {
+      links.push({ x1: center(c), y1: busY, x2: center(c), y2: rowY(gen[c]), kind: 'child', familyId: f.id, tone: t, childId: c });
+    });
+  });
+
+  return {
+    direction: 'tb',
+    nodes: nodes,
+    links: links,
+    families: famOut,
+    width: maxX - minX + W + 2 * o.margin,
+    height: rowY(rowCount - 1) + H + o.margin
+  };
+}
+
+if (typeof module !== 'undefined') module.exports = { computeLayout: computeLayout, transposeLayout: transposeLayout, LAYOUT_DEFAULTS: LAYOUT_DEFAULTS };
+
+</script>
+<script>/* inlined: sample.js */
+// สร้างจาก sample.json (fetch ใช้ไม่ได้บน file://) — ถ้าแก้ sample.json ให้สร้างไฟล์นี้ใหม่
+var SAMPLE_TREE = {"version":1,"rootId":"p6","people":{"p1":{"id":"p1","name":"ประเสริฐ","gender":"M","birth":1930,"death":2001,"note":"ปู่ฝั่งพ่อ"},"p2":{"id":"p2","name":"บุญมี","gender":"F","birth":1933,"death":2010,"note":"ย่าฝั่งพ่อ"},"p3":{"id":"p3","name":"สมชาย","gender":"M","birth":1958,"death":null,"note":"พ่อ"},"p4":{"id":"p4","name":"สมศรี","gender":"F","birth":1961,"death":null,"note":"แม่"},"p5":{"id":"p5","name":"สมหมาย","gender":"M","birth":1962,"death":null,"note":"น้าชายฝั่งพ่อ"},"p6":{"id":"p6","name":"ตัวเรา","gender":"M","birth":1988,"death":null,"note":""},"p7":{"id":"p7","name":"ทองดี","gender":"M","birth":1932,"death":1999,"note":"ตาฝั่งแม่"},"p8":{"id":"p8","name":"ลำใย","gender":"F","birth":1935,"death":2015,"note":"ยายฝั่งแม่"},"p9":{"id":"p9","name":"สมพร","gender":"F","birth":1965,"death":null,"note":"น้าสาวฝั่งแม่"},"p10":{"id":"p10","name":"วิชัย","gender":"M","birth":1963,"death":null,"note":"สามีของน้าสมพร"},"p11":{"id":"p11","name":"ก้อย","gender":"F","birth":1990,"death":null,"note":"ลูกพี่ลูกน้อง"},"p12":{"id":"p12","name":"แอน","gender":"F","birth":1990,"death":null,"note":"ภรรยา"},"p13":{"id":"p13","name":"ต้น","gender":"M","birth":2015,"death":null,"note":"ลูกชาย"},"p14":{"id":"p14","name":"มิ้น","gender":"F","birth":2018,"death":null,"note":"ลูกสาว"},"p15":{"id":"p15","name":"วิทยา","gender":"M","birth":1960,"death":null,"note":"พ่อของแอน"},"p16":{"id":"p16","name":"ประไพ","gender":"F","birth":1963,"death":null,"note":"แม่ของแอน"},"p17":{"id":"p17","name":"อรุณี","gender":"F","birth":1992,"death":null,"note":"น้องสาวของแอน"}},"families":{"f1":{"id":"f1","partners":["p1","p2"],"children":["p3","p5"]},"f2":{"id":"f2","partners":["p3","p4"],"children":["p6"]},"f3":{"id":"f3","partners":["p7","p8"],"children":["p4","p9"]},"f4":{"id":"f4","partners":["p10","p9"],"children":["p11"]},"f5":{"id":"f5","partners":["p6","p12"],"children":["p13","p14"]},"f6":{"id":"f6","partners":["p15","p16"],"children":["p12","p17"]}}};
+
+</script>
+<script>/* inlined: sample-big.js */
+// สร้างจาก sample-big.json (fetch ใช้ไม่ได้บน file://) — ถ้าแก้ sample-big.json ให้สร้างไฟล์นี้ใหม่
+var SAMPLE_BIG_TREE = {"version":1,"people":{"p1":{"id":"p1","name":"ธนา","gender":"M","birth":1990,"death":null,"note":"คนหลักของตัวอย่างใหญ่"},"p2":{"id":"p2","name":"ปริญญา","gender":"F","birth":1991,"death":null,"note":""},"p3":{"id":"p3","name":"ภูมิ","gender":"M","birth":2016,"death":null,"note":""},"p4":{"id":"p4","name":"ใบเตย","gender":"F","birth":2019,"death":null,"note":""},"p5":{"id":"p5","name":"ภูผา","gender":"M","birth":2022,"death":null,"note":""},"p6":{"id":"p6","name":"สมศักดิ์","gender":"M","birth":1960,"death":null,"note":""},"p7":{"id":"p7","name":"วันดี","gender":"F","birth":1963,"death":null,"note":""},"p8":{"id":"p8","name":"ธิดา","gender":"F","birth":1987,"death":null,"note":""},"p9":{"id":"p9","name":"เอกชัย","gender":"M","birth":1985,"death":null,"note":""},"p10":{"id":"p10","name":"น้ำใส","gender":"F","birth":2012,"death":null,"note":""},"p11":{"id":"p11","name":"ต้นกล้า","gender":"M","birth":2015,"death":null,"note":""},"p12":{"id":"p12","name":"ธนกร","gender":"M","birth":1994,"death":null,"note":""},"p13":{"id":"p13","name":"มาลี","gender":"F","birth":1995,"death":null,"note":""},"p14":{"id":"p14","name":"ข้าวหอม","gender":"F","birth":2021,"death":null,"note":""},"p15":{"id":"p15","name":"ประยูร","gender":"M","birth":1932,"death":2008,"note":"ปู่"},"p16":{"id":"p16","name":"ละเอียด","gender":"F","birth":1935,"death":2015,"note":"ย่า"},"p17":{"id":"p17","name":"สมชัย","gender":"M","birth":1956,"death":null,"note":"ลุง"},"p18":{"id":"p18","name":"ราตรี","gender":"F","birth":1958,"death":null,"note":""},"p19":{"id":"p19","name":"อนุชา","gender":"M","birth":1980,"death":null,"note":""},"p20":{"id":"p20","name":"กาญจนา","gender":"F","birth":1982,"death":null,"note":""},"p21":{"id":"p21","name":"ปลายฟ้า","gender":"F","birth":2008,"death":null,"note":""},"p22":{"id":"p22","name":"ภาคิน","gender":"M","birth":2011,"death":null,"note":""},"p23":{"id":"p23","name":"อรอุมา","gender":"F","birth":1984,"death":null,"note":""},"p24":{"id":"p24","name":"สมใจ","gender":"F","birth":1958,"death":null,"note":"ป้า"},"p25":{"id":"p25","name":"ไพโรจน์","gender":"M","birth":1955,"death":2019,"note":""},"p26":{"id":"p26","name":"ชุติมา","gender":"F","birth":1983,"death":null,"note":""},"p27":{"id":"p27","name":"สมพิศ","gender":"F","birth":1965,"death":null,"note":"อา"},"p28":{"id":"p28","name":"วรวุฒิ","gender":"M","birth":1963,"death":null,"note":""},"p29":{"id":"p29","name":"ณัฐพล","gender":"M","birth":1992,"death":null,"note":""},"p30":{"id":"p30","name":"ณัฐชา","gender":"F","birth":1996,"death":null,"note":""},"p31":{"id":"p31","name":"บุญชู","gender":"M","birth":1936,"death":2010,"note":"ตา"},"p32":{"id":"p32","name":"สมจิต","gender":"F","birth":1940,"death":null,"note":"ยาย"},"p33":{"id":"p33","name":"บุญเลิศ","gender":"M","birth":1961,"death":null,"note":"น้าชาย แต่งงานสองครั้ง"},"p34":{"id":"p34","name":"จันทร์เพ็ญ","gender":"F","birth":1962,"death":null,"note":"ภรรยาคนแรก"},"p35":{"id":"p35","name":"กิตติ","gender":"M","birth":1986,"death":null,"note":""},"p36":{"id":"p36","name":"นงลักษณ์","gender":"F","birth":1970,"death":null,"note":"ภรรยาคนที่สอง"},"p37":{"id":"p37","name":"พลอย","gender":"F","birth":1999,"death":null,"note":""},"p38":{"id":"p38","name":"วันเพ็ญ","gender":"F","birth":1968,"death":null,"note":"น้าสาว"},"p39":{"id":"p39","name":"สุรชัย","gender":"M","birth":1966,"death":null,"note":""},"p40":{"id":"p40","name":"ศิริพร","gender":"F","birth":1993,"death":null,"note":""},"p41":{"id":"p41","name":"เจริญ","gender":"M","birth":1905,"death":1978,"note":"พ่อของปู่"},"p42":{"id":"p42","name":"ทองคำ","gender":"F","birth":1908,"death":1990,"note":"แม่ของปู่"},"p43":{"id":"p43","name":"ประเสริฐ","gender":"M","birth":1929,"death":2001,"note":"พี่ชายของปู่"},"p44":{"id":"p44","name":"บุญมา","gender":"F","birth":1931,"death":2012,"note":""},"p45":{"id":"p45","name":"ประไพ","gender":"F","birth":1938,"death":2020,"note":"น้องสาวของปู่"},"p46":{"id":"p46","name":"สุข","gender":"M","birth":1910,"death":1985,"note":"พ่อของย่า"},"p47":{"id":"p47","name":"บัวผัน","gender":"F","birth":1912,"death":1995,"note":"แม่ของย่า"},"p48":{"id":"p48","name":"ลำดวน","gender":"F","birth":1939,"death":null,"note":"น้องสาวของย่า"},"p49":{"id":"p49","name":"สมาน","gender":"M","birth":1937,"death":2016,"note":""},"p50":{"id":"p50","name":"ทองดี","gender":"M","birth":1908,"death":1980,"note":"พ่อของตา"},"p51":{"id":"p51","name":"ลำใย","gender":"F","birth":1912,"death":1999,"note":"แม่ของตา"},"p52":{"id":"p52","name":"ทองใบ","gender":"M","birth":1933,"death":2005,"note":"พี่ชายของตา"},"p53":{"id":"p53","name":"เฉลิม","gender":"M","birth":1912,"death":1988,"note":"พ่อของยาย"},"p54":{"id":"p54","name":"สายหยุด","gender":"F","birth":1915,"death":2003,"note":"แม่ของยาย"},"p55":{"id":"p55","name":"สายสุนีย์","gender":"F","birth":1943,"death":null,"note":"น้องสาวของยาย"},"p56":{"id":"p56","name":"ชาญ","gender":"M","birth":1941,"death":null,"note":""},"p57":{"id":"p57","name":"ไพศาล","gender":"M","birth":1962,"death":null,"note":"พ่อของปริญญา"},"p58":{"id":"p58","name":"สุดารัตน์","gender":"F","birth":1965,"death":null,"note":"แม่ของปริญญา"},"p59":{"id":"p59","name":"ปิยะ","gender":"M","birth":1994,"death":null,"note":"น้องชายของปริญญา"},"p60":{"id":"p60","name":"เพ็ญศรี","gender":"F","birth":1996,"death":null,"note":""}},"families":{"f1":{"id":"f1","partners":["p1","p2"],"children":["p3","p4","p5"]},"f2":{"id":"f2","partners":["p6","p7"],"children":["p8","p1","p12"]},"f3":{"id":"f3","partners":["p8","p9"],"children":["p10","p11"]},"f4":{"id":"f4","partners":["p12","p13"],"children":["p14"]},"f5":{"id":"f5","partners":["p15","p16"],"children":["p17","p24","p6","p27"]},"f6":{"id":"f6","partners":["p17","p18"],"children":["p19","p23"]},"f7":{"id":"f7","partners":["p19","p20"],"children":["p21","p22"]},"f8":{"id":"f8","partners":["p24","p25"],"children":["p26"]},"f9":{"id":"f9","partners":["p27","p28"],"children":["p29","p30"]},"f10":{"id":"f10","partners":["p31","p32"],"children":["p33","p7","p38"]},"f11":{"id":"f11","partners":["p33","p34"],"children":["p35"]},"f12":{"id":"f12","partners":["p33","p36"],"children":["p37"]},"f13":{"id":"f13","partners":["p38","p39"],"children":["p40"]},"f14":{"id":"f14","partners":["p41","p42"],"children":["p43","p15","p45"]},"f15":{"id":"f15","partners":["p43","p44"],"children":[]},"f16":{"id":"f16","partners":["p46","p47"],"children":["p16","p48"]},"f17":{"id":"f17","partners":["p48","p49"],"children":[]},"f18":{"id":"f18","partners":["p50","p51"],"children":["p52","p31"]},"f19":{"id":"f19","partners":["p53","p54"],"children":["p32","p55"]},"f20":{"id":"f20","partners":["p55","p56"],"children":[]},"f21":{"id":"f21","partners":["p57","p58"],"children":["p2","p59"]},"f22":{"id":"f22","partners":["p59","p60"],"children":[]}},"rootId":"p1"};
+
+</script>
+<script>/* inlined: storage.js */
+// storage.js — เก็บผังใน localStorage + สำรองอัตโนมัติ + export/import ไฟล์ JSON
+//
+// กติกาสำคัญ: ห้ามทำข้อมูลที่บันทึกไว้หาย
+//   - ข้อมูลที่อ่านไม่ได้/ไม่ผ่าน validate → คัดลอกข้อความดิบไปเก็บที่ ancestor-board-v1-broken-<วันเวลา> ก่อนเสมอ
+//   - บันทึกไม่สำเร็จ → storageSave คืน false (ข้อมูลเดิมใน localStorage ยังอยู่ เพราะ setItem ที่ล้มเหลวไม่แก้ค่าเดิม)
+//   - เก็บสำรองอัตโนมัติ 5 ชุดล่าสุด (บันทึกที่ห่างกันไม่ถึง 1 นาทีรวมเป็นชุดเดียว) ไว้กู้คืน
+//   - ถ้าที่เต็ม ยอมทิ้งชุดสำรองที่เก่าที่สุดก่อน เพื่อให้ข้อมูลหลักบันทึกได้
+// ข้อมูลที่โหลด/Import/กู้คืนผ่าน migrateSiblingOrder (model.js): ข้อมูลเก่าเรียงลำดับพี่น้องตามปีเกิดครั้งเดียว
+var STORAGE_KEY = 'ancestor-board-v1';
+var BACKUP_INDEX_KEY = STORAGE_KEY + '-backups';   // [{ slot, t, n, size }] ใหม่สุดก่อน
+var BACKUP_SLOT_KEY = STORAGE_KEY + '-backup-';    // + เลขช่อง 0..4
+var BROKEN_KEY = STORAGE_KEY + '-broken-';         // + วันเวลา
+var BACKUP_MAX = 5;
+var BACKUP_MERGE_MS = 60 * 1000;
+var STORAGE_LIMIT = 4 * 1024 * 1024;   // ประมาณขนาดที่ localStorage รับได้ (ตัวอักษร) — ใช้คุมชุดสำรองและเตือน
+var STORAGE_WARN = 0.8;                // ข้อมูลหลักใหญ่เกิน 80% ของ STORAGE_LIMIT → เตือนให้ Export
+
+var storageNow = function () { return Date.now(); };
+function storageSetClock(fn) { storageNow = fn; }   // สำหรับเทส
+
+function storageArea() { return localStorage; }      // อาจ throw ถ้าเบราว์เซอร์บล็อก storage
+
+function stamp(t) {   // 2026-12-03T10-15-30-123 (ใช้ในชื่อ key/ไฟล์ได้)
+  return new Date(t).toISOString().replace(/:/g, '-').replace('.', '-').replace('Z', '');
+}
+
+// อ่านผังที่บันทึกไว้
+//   { tree }                     — ปกติ (tree = null ถ้ายังไม่เคยบันทึก)
+//   { tree: null, broken: {...} } — มีข้อมูลแต่ใช้ไม่ได้: { key, raw, reason, backupKey, backedUp }
+//   { tree: null, error }        — เข้าถึง localStorage ไม่ได้
+function storageLoad() {
+  var ls, raw;
+  try { ls = storageArea(); raw = ls.getItem(STORAGE_KEY); }
+  catch (e) { return { tree: null, error: 'blocked' }; }
+  if (raw === null || raw === '') return { tree: null };
+  var tree = null, reason = '';
+  try { tree = JSON.parse(raw); } catch (e) { reason = 'ไม่ใช่ JSON (' + e.message + ')'; }
+  if (!reason) {
+    var errors = tree && typeof tree === 'object' ? validate(tree) : ['ไม่ใช่ข้อมูลผัง'];
+    if (!errors.length) return { tree: migrateSiblingOrder(tree) };
+    reason = errors[0] + (errors.length > 1 ? ' (และอีก ' + (errors.length - 1) + ' ข้อ)' : '');
+  }
+  var backupKey = BROKEN_KEY + stamp(storageNow());
+  var backedUp = false;
+  try {
+    if (ls.getItem(backupKey) !== null) backupKey += '-' + Math.floor(Math.random() * 1e6);
+    ls.setItem(backupKey, raw);
+    backedUp = ls.getItem(backupKey) === raw;
+  } catch (e) { backedUp = false; }
+  return { tree: null, broken: { key: STORAGE_KEY, raw: raw, reason: reason, backupKey: backedUp ? backupKey : null, backedUp: backedUp } };
+}
+
+// ---------- ชุดสำรองอัตโนมัติ ----------
+function readIndex(ls) {
+  try {
+    var list = JSON.parse(ls.getItem(BACKUP_INDEX_KEY) || '[]');
+    return Array.isArray(list) ? list.filter(function (b) { return b && typeof b.slot === 'number'; }) : [];
+  } catch (e) { return []; }
+}
+
+function writeIndex(ls, list) {
+  if (list.length) ls.setItem(BACKUP_INDEX_KEY, JSON.stringify(list));
+  else ls.removeItem(BACKUP_INDEX_KEY);
+}
+
+// ทิ้งชุดสำรองที่เก่าที่สุด 1 ชุด คืน false ถ้าไม่มีให้ทิ้งแล้ว
+function dropOldestBackup(ls) {
+  var list = readIndex(ls);
+  if (!list.length) return false;
+  var old = list.pop();
+  try { ls.removeItem(BACKUP_SLOT_KEY + old.slot); writeIndex(ls, list); } catch (e) { return false; }
+  return true;
+}
+
+// setItem ที่ยอมทิ้งชุดสำรองเก่าทีละชุดถ้าที่ไม่พอ
+function setWithRoom(ls, key, value) {
+  for (;;) {
+    try { ls.setItem(key, value); return true; }
+    catch (e) { if (!dropOldestBackup(ls)) return false; }
+  }
+}
+
+function rotateBackup(ls, json, peopleCount) {
+  var now = storageNow();
+  var list = readIndex(ls);
+  var newest = list[0];
+  if (newest) {
+    var last = null;
+    try { last = ls.getItem(BACKUP_SLOT_KEY + newest.slot); } catch (e) { last = null; }
+    if (last === json) return;                               // ไม่มีอะไรเปลี่ยน
+  }
+  var entry;
+  if (newest && now - newest.t < BACKUP_MERGE_MS) {
+    entry = list.shift();                                    // แก้ติดๆ กัน → อัปเดตชุดล่าสุด
+  } else {
+    var used = {};
+    list.forEach(function (b) { used[b.slot] = true; });
+    var slot = 0;
+    while (used[slot] && slot < BACKUP_MAX) slot++;
+    if (slot >= BACKUP_MAX) slot = list.pop().slot;          // เต็ม 5 ชุด → ใช้ช่องของชุดที่เก่าที่สุด
+    entry = { slot: slot };
+  }
+  // คุมพื้นที่: ข้อมูลหลัก + ชุดสำรองทั้งหมดต้องไม่เกิน STORAGE_LIMIT (ทิ้งชุดเก่าก่อน)
+  var total = function () { return json.length * 2 + list.reduce(function (s, b) { return s + (b.size || 0); }, 0); };
+  while (list.length && total() > STORAGE_LIMIT) {
+    var gone = list.pop();
+    try { ls.removeItem(BACKUP_SLOT_KEY + gone.slot); } catch (e) { /* ช่างมัน */ }
+  }
+  if (total() > STORAGE_LIMIT) {                             // ข้อมูลใหญ่จนสำรองไม่ไหว → ไม่สำรอง
+    try { ls.removeItem(BACKUP_SLOT_KEY + entry.slot); writeIndex(ls, list); } catch (e) { /* ช่างมัน */ }
+    return;
+  }
+  entry.t = now; entry.n = peopleCount; entry.size = json.length;
+  try {
+    ls.setItem(BACKUP_SLOT_KEY + entry.slot, json);
+    list.unshift(entry);
+    writeIndex(ls, list);
+  } catch (e) {
+    // ที่ไม่พอสำหรับชุดสำรอง: ไม่เป็นไร ข้อมูลหลักบันทึกแล้ว — เก็บ index ให้ตรงกับของที่มีจริง
+    try { ls.removeItem(BACKUP_SLOT_KEY + entry.slot); writeIndex(ls, list); } catch (e2) { /* ช่างมัน */ }
+  }
+}
+
+// บันทึกผัง คืน true ถ้าสำเร็จ, false ถ้าไม่สำเร็จ (ที่เต็ม/ถูกบล็อก) — ข้อมูลเดิมที่บันทึกไว้ไม่ถูกแตะ
+var storageLastSize = 0;
+function storageSave(tree) {
+  var ls, json = JSON.stringify(tree);
+  try { ls = storageArea(); } catch (e) { return false; }
+  if (!setWithRoom(ls, STORAGE_KEY, json)) return false;
+  storageLastSize = json.length;
+  try { rotateBackup(ls, json, Object.keys(tree.people || {}).length); } catch (e) { /* สำรองไม่ได้ไม่เป็นไร */ }
+  return true;
+}
+
+// ขนาดข้อมูลหลักที่บันทึกล่าสุด เทียบกับขนาดที่ localStorage น่าจะรับได้
+function storageUsage() {
+  return { size: storageLastSize, limit: STORAGE_LIMIT, nearFull: storageLastSize > STORAGE_LIMIT * STORAGE_WARN };
+}
+
+// ผังว่าง: ลบเฉพาะข้อมูลหลัก (ชุดสำรองยังอยู่ กู้คืนได้)
+function storageClear() {
+  try { storageArea().removeItem(STORAGE_KEY); return true; } catch (e) { return false; }
+}
+
+// รายการที่กู้คืนได้: ชุดสำรองอัตโนมัติ (ใหม่สุดก่อน) + ข้อมูลที่เคยเปิดไม่ได้
+function storageBackups() {
+  var out = { backups: [], broken: [] };
+  var ls;
+  try { ls = storageArea(); } catch (e) { return out; }
+  out.backups = readIndex(ls).map(function (b) { return { slot: b.slot, t: b.t, n: b.n, size: b.size }; });
+  for (var i = 0; i < ls.length; i++) {
+    var k = ls.key(i);
+    if (k && k.indexOf(BROKEN_KEY) === 0) {
+      var v = ls.getItem(k) || '';
+      out.broken.push({ key: k, label: k.slice(BROKEN_KEY.length), size: v.length });
+    }
+  }
+  out.broken.sort(function (a, b) { return a.label < b.label ? 1 : -1; });
+  return out;
+}
+
+// อ่านชุดสำรองเป็นผัง (ผ่าน validate) — throw ถ้าใช้ไม่ได้
+function storageReadBackup(slot) {
+  var raw = storageArea().getItem(BACKUP_SLOT_KEY + slot);
+  if (raw === null) throw new Error('ไม่พบชุดสำรองนี้');
+  return storageParse(raw);
+}
+
+function storageReadRaw(key) { return storageArea().getItem(key); }
+function storageRemove(key) { try { storageArea().removeItem(key); return true; } catch (e) { return false; } }
+
+// มุมมองที่เลือกไว้: 'focus' = ผังของคนหลัก (ค่าเริ่มต้น), 'all' = ทุกคน — เก็บแยกจากข้อมูลผัง
+var VIEW_KEY = 'ancestor-board-view';
+
+function storageLoadView() {
+  try { return localStorage.getItem(VIEW_KEY) === 'all' ? 'all' : 'focus'; }
+  catch (e) { return 'focus'; }
+}
+
+function storageSaveView(mode) {
+  try { localStorage.setItem(VIEW_KEY, mode); } catch (e) { /* ไม่ทำอะไร */ }
+}
+
+// ทิศของผังที่เลือกไว้: 'tb' = บนลงล่าง (ค่าเริ่มต้น), 'lr' = ซ้ายไปขวา
+var DIR_KEY = 'ancestor-board-dir';
+
+function storageLoadDir() {
+  try { return localStorage.getItem(DIR_KEY) === 'lr' ? 'lr' : 'tb'; }
+  catch (e) { return 'tb'; }
+}
+
+function storageSaveDir(dir) {
+  try { localStorage.setItem(DIR_KEY, dir); } catch (e) { /* ไม่ทำอะไร */ }
+}
+
+// แปลงข้อความ JSON เป็น tree ที่ผ่าน validate ไม่ผ่านจะ throw (ใช้ทั้ง Import และกู้คืนชุดสำรอง)
+// ไฟล์/ชุดสำรองเก่าที่ไม่มี siblingOrder → เรียงลำดับพี่น้องตามกฎเดิม ผังจึงหน้าตาเหมือนตอนบันทึก
+function storageParse(text) {
+  var tree;
+  try { tree = JSON.parse(text); } catch (e) { throw new Error('ไฟล์ไม่ใช่ JSON'); }
+  if (!tree || typeof tree !== 'object' || !tree.people || !tree.families) throw new Error('รูปแบบไฟล์ไม่ถูกต้อง');
+  var errors = validate(tree);
+  if (errors.length) throw new Error('ข้อมูลไม่ถูกต้อง: ' + errors[0]);
+  return migrateSiblingOrder(tree);
+}
+
+// ดาวน์โหลดข้อความเป็นไฟล์ (ใช้ได้บน file://)
+function storageDownloadText(text, filename, type) {
+  var blob = new Blob([text], { type: type || 'application/json' });
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+}
+
+function storageDownload(tree) {
+  storageDownloadText(JSON.stringify(tree, null, 2), 'ancestor-tree-' + new Date().toISOString().slice(0, 10) + '.json');
+}
+
+if (typeof module !== 'undefined') {
+  module.exports = {
+    STORAGE_KEY, BACKUP_INDEX_KEY, BACKUP_SLOT_KEY, BROKEN_KEY, BACKUP_MAX, BACKUP_MERGE_MS, STORAGE_LIMIT,
+    storageLoad, storageSave, storageClear, storageBackups, storageReadBackup, storageReadRaw, storageRemove,
+    storageUsage, storageParse, storageSetClock
+  };
+}
+
+</script>
+<script>/* inlined: render.js */
+// render.js — วาดการ์ด (div) และเส้น (SVG path มุมโค้ง) จากผล computeLayout พร้อมแอนิเมชัน
+//
+// renderBoard(..., anim)
+//   'grow' : ผังใหม่ทั้งผัง — การ์ดโผล่ทีละรุ่นจากบนลงล่าง เส้นงอกจากพ่อแม่ไปหาลูก
+//   'flip' : ผังเดิมที่เปลี่ยน — การ์ดที่ยังอยู่เลื่อนไปที่ใหม่, คนใหม่ค่อยๆ โผล่, คนที่หายไปค่อยๆ จาง แล้วเส้นงอกใหม่
+//   'none' : วาดทันที (ใช้เสมอถ้าผู้ใช้ตั้งค่าเครื่องให้ลดการเคลื่อนไหว)
+// highlightPerson(...) — เส้นของคนที่ชี้/เลือก (ไปหาพ่อแม่ คู่ ลูก) เป็นสีทองมีแสงวิ่งจากพ่อแม่ไปหาลูก ที่เหลือจางลง
+var SVG_NS = 'http://www.w3.org/2000/svg';
+var LINE_CORNER = 10;   // รัศมีมุมโค้งของเส้น (px)
+var SLIDE_MS = 600;     // ตรงกับ transition ของ #cards.anim .card ใน style.css
+var renderAnimTimer = null;
+
+function prefersReducedMotion() {
+  return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+
+function svgEl(tag, attrs) {
+  var el = document.createElementNS(SVG_NS, tag);
+  Object.keys(attrs).forEach(function (k) { el.setAttribute(k, attrs[k]); });
+  return el;
+}
+
+function round1(v) { return Math.round(v * 10) / 10; }
+
+// เส้นจากพ่อแม่ไปหาลูก เลี้ยวแบบมุมโค้ง — คิดเป็น "แกนรุ่น" (main) กับ "แกนพี่น้อง" (cross)
+//   เริ่มที่จุดยึดของพ่อแม่ (cross = a, main = s0) → ไปถึงระดับ bus (main = b) → เลื่อนไปที่ลูก (cross = c) → ถึงการ์ดลูก (main = s1)
+//   lr = false: ผังบนลงล่าง (main = y), true: ผังซ้ายไปขวา (main = x)
+function elbowPath(a, s0, b, c, s1, lr) {
+  function pt(main, cross) { return lr ? round1(main) + ' ' + round1(cross) : round1(cross) + ' ' + round1(main); }
+  var d = c - a;
+  if (Math.abs(d) < 0.5) return 'M' + pt(s0, a) + 'L' + pt(s1, a);
+  var s = d > 0 ? 1 : -1;
+  var r = Math.max(0, Math.min(LINE_CORNER, Math.abs(d) / 2, b - s0, s1 - b));
+  return 'M' + pt(s0, a) + 'L' + pt(b - r, a) +
+    'Q' + pt(b, a) + ' ' + pt(b, a + s * r) +
+    'L' + pt(b, c - s * r) +
+    'Q' + pt(b, c) + ' ' + pt(b + r, c) +
+    'L' + pt(s1, c);
+}
+
+// ปีเกิด–ปีตายบนการ์ด: "1990–2020", ยังมีชีวิต "1990–", รู้แค่ปีตาย "–2020", ไม่รู้ทั้งคู่ = ""
+function yearsText(p) {
+  var b = p.birth === null || p.birth === undefined ? '' : String(p.birth);
+  var d = p.death === null || p.death === undefined ? '' : String(p.death);
+  return b || d ? b + '–' + d : '';
+}
+
+// mainId = คนหลัก (มีดาว ⭐ ที่การ์ด)
+function renderBoard(cardsEl, linksEl, tree, layout, selectedId, mainId, anim) {
+  if (!anim || prefersReducedMotion()) anim = 'none';
+  clearHighlight(cardsEl, linksEl);
+  var rows = layout.nodes.reduce(function (m, n) { return Math.max(m, n.gen); }, 0) + 1;
+  var step = Math.min(0.42, 1.6 / rows); // วินาทีต่อรุ่น ตอน grow (ผังสูงมากก็ยังเสร็จในไม่ถึง 2 วินาที)
+  renderCards(cardsEl, tree, layout, selectedId, mainId, anim, step);
+  renderLinks(linksEl, layout, anim, step);
+}
+
+function ghostLayer(cardsEl) {
+  var g = cardsEl.parentNode.querySelector('.ghosts');
+  if (!g) {
+    g = document.createElement('div');
+    g.className = 'ghosts';
+    cardsEl.parentNode.insertBefore(g, cardsEl);
+  }
+  return g;
+}
+
+function renderCards(cardsEl, tree, layout, selectedId, mainId, anim, step) {
+  var ghosts = ghostLayer(cardsEl);
+  var old = {};
+  if (anim === 'grow') {
+    cardsEl.textContent = '';
+    ghosts.textContent = '';
+  } else {
+    Array.prototype.forEach.call(cardsEl.querySelectorAll('.card'), function (el) { old[el.dataset.id] = el; });
+  }
+  // การ์ดเดิมใช้ element เดิม แค่เปลี่ยน left/top → CSS transition ทำให้เลื่อนไปที่ใหม่
+  // (ห้ามย้ายตำแหน่ง element ใน DOM ไม่งั้น transition หาย)
+  cardsEl.classList.toggle('anim', anim === 'flip');
+  var seen = {};
+  layout.nodes.forEach(function (n) {
+    var p = tree.people[n.id];
+    var d = old[n.id];
+    var fresh = !d;
+    if (fresh) {
+      d = document.createElement('div');
+      d.dataset.id = n.id;
+      var txt = document.createElement('div');
+      txt.className = 'txt';
+      var name = document.createElement('div');
+      name.className = 'name';
+      var years = document.createElement('div');
+      years.className = 'years';
+      txt.appendChild(name);
+      txt.appendChild(years);
+      d.appendChild(txt);
+    }
+    d.className = 'card ' + p.gender + (p.death !== null ? ' dead' : '') + (n.id === selectedId ? ' selected' : '') +
+      (n.id === mainId ? ' main' : '') + (p.photo ? ' has-photo' : '');
+    // รูปกลมด้านซ้ายของการ์ด (ถ้ามี)
+    var img = d.querySelector('img.avatar');
+    if (p.photo) {
+      if (!img) {
+        img = document.createElement('img');
+        img.className = 'avatar';
+        img.alt = '';
+        img.draggable = false;
+        d.insertBefore(img, d.firstChild);
+      }
+      if (img.getAttribute('src') !== p.photo) img.src = p.photo;
+    } else if (img) {
+      img.remove();
+    }
+    d.querySelector('.name').textContent = p.name;
+    var y = yearsText(p);
+    var yEl = d.querySelector('.years');
+    yEl.textContent = y;
+    yEl.hidden = !y;
+    d.title = p.name + (y ? ' (' + y + ')' : '') + (p.note ? ' — ' + p.note : '');
+    d.style.left = n.x + 'px'; d.style.top = n.y + 'px';
+    d.style.width = n.w + 'px'; d.style.height = n.h + 'px';
+    if (fresh) {
+      if (anim !== 'none') {
+        d.classList.add('enter');
+        d.style.animationDelay = (anim === 'grow' ? n.gen * step : 0.3) + 's';
+      }
+      cardsEl.appendChild(d);
+    }
+    seen[n.id] = true;
+  });
+  // คนที่ไม่อยู่ในผังแล้ว: ตอน flip ย้ายไปชั้น ghost ให้ค่อยๆ จางหาย (ghost ไม่ใช่ .card จึงคลิกไม่ได้และไม่ถูกนับ)
+  Object.keys(old).forEach(function (id) {
+    if (seen[id]) return;
+    var el = old[id];
+    el.remove();
+    if (anim !== 'flip') return;
+    el.className = el.className.replace(/\bcard\b/, 'ghost').replace(/\b(selected|enter)\b/g, '');
+    el.style.animationDelay = '';
+    ghosts.appendChild(el);
+    setTimeout(function () { el.remove(); }, 450);
+  });
+  clearTimeout(renderAnimTimer);
+  if (anim === 'flip') renderAnimTimer = setTimeout(function () { cardsEl.classList.remove('anim'); }, SLIDE_MS + 80);
+}
+
+function renderLinks(linksEl, layout, anim, step) {
+  linksEl.setAttribute('width', layout.width || 1);
+  linksEl.setAttribute('height', layout.height || 1);
+  // เส้นชุดเก่า: ตอน flip ค่อยๆ จางไป ส่วนแบบอื่นลบทันที
+  Array.prototype.forEach.call(linksEl.querySelectorAll('g.lines'), function (g) {
+    if (anim === 'flip' && !g.classList.contains('leaving')) {
+      g.classList.add('leaving');
+      setTimeout(function () { g.remove(); }, 300);
+    } else if (anim !== 'flip') {
+      g.remove();
+    }
+  });
+  var root = svgEl('g', { class: 'lines' });
+  var lr = layout.direction === 'lr';
+
+  var famGen = {};
+  layout.families.forEach(function (f) { famGen[f.id] = f.gen || 0; });
+
+  // จัดเส้นเป็นกลุ่มตามครอบครัว (layout ใส่เส้นของครอบครัวเดียวกันไว้ติดกัน)
+  var groups = [];
+  layout.links.forEach(function (l) {
+    var last = groups[groups.length - 1];
+    if (last && last[0].familyId === l.familyId) last.push(l);
+    else groups.push([l]);
+  });
+
+  // เวลา (วินาที) ที่เส้นเริ่มงอกและใช้เวลางอก
+  function timing(kind, g) {
+    if (anim === 'grow') {
+      return kind === 'couple'
+        ? { delay: g * step + 0.2, dur: 0.35 }
+        : { delay: g * step + 0.3 * step + 0.1, dur: Math.max(0.25, 0.75 * step) };
+    }
+    if (anim === 'flip') return kind === 'couple' ? { delay: 0.45, dur: 0.3 } : { delay: 0.45 + g * 0.05, dur: 0.45 };
+    return null;
+  }
+
+  // วาดทีละครอบครัว: เส้นขอบสีพื้นหลัง (casing) ก่อน แล้วเส้นจริงทับ
+  // ครอบครัวที่วาดทีหลังจะเจาะช่องว่างเล็กๆ ในเส้นของครอบครัวอื่นตรงจุดที่ไขว้กัน → ดูออกว่าไขว้ ไม่ได้แตกกิ่ง
+  // ภายในครอบครัวเดียวกันไม่มีช่องว่าง เพราะเส้นจริงของครอบครัววาดทับ casing ของตัวเอง
+  groups.forEach(function (g) {
+    var fid = g[0].familyId, gen = famGen[fid] || 0;
+    var drop = g.filter(function (l) { return l.kind === 'drop'; })[0];
+    var items = [];
+    g.forEach(function (l) {
+      if (l.kind === 'couple') {
+        items.push({ d: 'M' + round1(l.x1) + ' ' + round1(l.y1) + 'L' + round1(l.x2) + ' ' + round1(l.y2), cls: 'couple', kind: 'couple' });
+      } else if (l.kind === 'child' && drop) {
+        // tone = สีของครอบครัวที่เส้นทับกับครอบครัวอื่น (มี 6 สี วนซ้ำ) เส้นคู่สมรสคงสีส้มเสมอ
+        var cls = 'kid' + (typeof l.tone === 'number' ? ' tone' + (l.tone % 6) : '');
+        var d = lr
+          ? elbowPath(drop.y1, drop.x1, drop.x2, l.y1, l.x2, true)
+          : elbowPath(drop.x1, drop.y1, drop.y2, l.x1, l.y2, false);
+        items.push({ d: d, cls: cls, kind: 'kid', child: l.childId });
+      }
+    });
+    function add(it, cls) {
+      var p = svgEl('path', { d: it.d, class: cls, pathLength: 1, 'data-fam': fid });
+      if (it.child) p.setAttribute('data-child', it.child);
+      var t = timing(it.kind, gen);
+      if (t) {
+        p.classList.add('draw');
+        p.style.animationDelay = t.delay.toFixed(2) + 's';
+        p.style.animationDuration = t.dur.toFixed(2) + 's';
+      }
+      root.appendChild(p);
+    }
+    items.forEach(function (it) { if (it.kind !== 'couple') add(it, 'casing'); });
+    items.forEach(function (it) { add(it, 'ln ' + it.cls); });
+  });
+  linksEl.appendChild(root);
+}
+
+// ---------- ไฮไลต์เส้นของคนหนึ่งคน ----------
+function clearHighlight(cardsEl, linksEl) {
+  Array.prototype.forEach.call(linksEl.querySelectorAll('.flow-layer'), function (g) { g.remove(); });
+  Array.prototype.forEach.call(linksEl.querySelectorAll('path.hl'), function (p) { p.classList.remove('hl'); });
+  Array.prototype.forEach.call(cardsEl.querySelectorAll('.card.rel'), function (c) { c.classList.remove('rel'); });
+  linksEl.classList.remove('has-hl');
+  cardsEl.classList.remove('has-hl');
+}
+
+// เส้นจากพ่อแม่มาหาคนนี้ + เส้นคู่สมรสและเส้นไปหาลูกของคนนี้ → สีทองมีแสงวิ่ง; การ์ดของญาติสายนี้ชัด ที่เหลือจาง
+function highlightPerson(cardsEl, linksEl, tree, id) {
+  clearHighlight(cardsEl, linksEl);
+  if (!id || !tree || !tree.people[id]) return;
+  var lines = linksEl.querySelector('g.lines:not(.leaving)');
+  if (!lines) return;
+  var rel = {}, ownFams = {}, parentFamId = null;
+  rel[id] = true;
+  Object.keys(tree.families).forEach(function (fid) {
+    var f = tree.families[fid];
+    if (f.partners.indexOf(id) >= 0) {
+      ownFams[fid] = true;
+      f.partners.concat(f.children).forEach(function (q) { rel[q] = true; });
+    }
+    if (f.children.indexOf(id) >= 0) {
+      parentFamId = fid;
+      f.partners.forEach(function (q) { rel[q] = true; });
+    }
+  });
+  var flow = svgEl('g', { class: 'flow-layer' });
+  Array.prototype.forEach.call(lines.querySelectorAll('path.ln'), function (p) {
+    var fid = p.getAttribute('data-fam');
+    var on = ownFams[fid] ||
+      (fid === parentFamId && (p.getAttribute('data-child') === id || p.classList.contains('couple')));
+    if (!on) return;
+    p.classList.add('hl');
+    if (p.classList.contains('kid')) flow.appendChild(svgEl('path', { d: p.getAttribute('d'), class: 'flow' }));
+  });
+  linksEl.appendChild(flow);
+  linksEl.classList.add('has-hl');
+  cardsEl.classList.add('has-hl');
+  Array.prototype.forEach.call(cardsEl.querySelectorAll('.card'), function (c) {
+    if (rel[c.dataset.id]) c.classList.add('rel');
+  });
+}
+
+</script>
+<script>/* inlined: export.js */
+// export.js — บันทึกผังที่แสดงอยู่เป็นรูป PNG
+//
+// วาดลง <canvas> เอง (ไม่ใช้ SVG + foreignObject เพราะ Chrome ถือว่า canvas ที่วาด foreignObject "ปนเปื้อน"
+// แล้ว toBlob ไม่ได้) โดยอ่านจากสิ่งที่วาดบนจออยู่แล้ว:
+//   - เส้น: path ใน #links (d เดียวกับบนจอ) สีจากตัวแปร CSS (--line, --couple, --tone0..5)
+//   - การ์ด: ตำแหน่งจาก style.left/top (ตำแหน่งปลายทาง ไม่ใช่ระหว่างเลื่อน) สี/ขอบ/ตัวอักษรจาก computed style
+// ทั้งผังตามมุมมองและทิศที่เลือก พื้นขาว ขยาย 2 เท่า (ผังใหญ่มากจะลดขนาดลงให้ไม่เกินขีดจำกัดของ canvas)
+// รูปบนการ์ดเป็น data URL จึงไม่ทำให้ canvas ปนเปื้อน → ใช้ได้บน file://
+
+var EXPORT_SCALE = 2;
+var EXPORT_MAX_SIDE = 16000;       // ขีดจำกัดด้านยาวของ canvas (เผื่อเบราว์เซอร์อื่น)
+var EXPORT_MAX_AREA = 120e6;       // พิกเซลรวม (Chrome รับได้ ~268 ล้าน แต่กินหน่วยความจำมาก)
+
+function exportScaleFor(w, h) {
+  return Math.min(EXPORT_SCALE, EXPORT_MAX_SIDE / w, EXPORT_MAX_SIDE / h, Math.sqrt(EXPORT_MAX_AREA / (w * h)));
+}
+
+function cssVar(name, fallback) {
+  var v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  return v || fallback;
+}
+
+// สีและความหนาของเส้นตาม class (ตรงกับ style.css)
+function exportLineStyle(path) {
+  var c = path.classList;
+  if (c.contains('casing')) return { color: '#ffffff', width: 7 };
+  if (c.contains('couple')) return { color: cssVar('--couple', '#c2410c'), width: 2.5 };
+  for (var i = 0; i < 6; i++) if (c.contains('tone' + i)) return { color: cssVar('--tone' + i, '#6b6b6b'), width: 2.5 };
+  return { color: cssVar('--line', '#6b6b6b'), width: 2 };
+}
+
+function roundRectPath(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function fitText(ctx, text, maxW) {
+  if (ctx.measureText(text).width <= maxW) return text;
+  var s = text;
+  while (s.length > 1 && ctx.measureText(s + '…').width > maxW) s = s.slice(0, -1);
+  return s + '…';
+}
+
+function drawTextEl(ctx, el, cardX, cardY, card) {
+  if (!el || el.hidden || !el.textContent) return;
+  var cs = getComputedStyle(el);
+  ctx.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+  ctx.fillStyle = cs.color;
+  ctx.textBaseline = 'middle';
+  // offsetLeft/Top ของข้อความนับจากขอบในของการ์ด (การ์ดเป็น offsetParent) → บวกความหนาขอบการ์ด
+  var x = cardX + card.clientLeft + el.offsetLeft;
+  var y = cardY + card.clientTop + el.offsetTop + el.offsetHeight / 2;
+  var w = el.offsetWidth;
+  var text = fitText(ctx, el.textContent, w + 0.5);
+  if (cs.textAlign === 'center' || getComputedStyle(el.parentNode).alignItems === 'center') {
+    ctx.textAlign = 'center';
+    ctx.fillText(text, x + w / 2, y);
+  } else {
+    ctx.textAlign = 'left';
+    ctx.fillText(text, x, y);
+  }
+}
+
+function imageReady(img) {
+  if (img.complete && img.naturalWidth) return Promise.resolve(img);
+  return img.decode ? img.decode().then(function () { return img; }, function () { return null; }) : Promise.resolve(null);
+}
+
+function drawAvatar(ctx, img, x, y, d) {
+  var iw = img.naturalWidth, ih = img.naturalHeight, side = Math.min(iw, ih);
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(x + d / 2, y + d / 2, d / 2, 0, Math.PI * 2);
+  ctx.clip();
+  ctx.drawImage(img, (iw - side) / 2, (ih - side) / 2, side, side, x, y, d, d);   // ตัดเป็นสี่เหลี่ยมจัตุรัสกลางรูป
+  ctx.restore();
+  ctx.beginPath();
+  ctx.arc(x + d / 2, y + d / 2, d / 2, 0, Math.PI * 2);
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+}
+
+// วาดผังลง canvas คืน Promise<HTMLCanvasElement>
+function exportBoardCanvas(cardsEl, linksEl, layout) {
+  var W = Math.max(1, Math.ceil(layout.width)), H = Math.max(1, Math.ceil(layout.height));
+  var k = exportScaleFor(W, H);
+  var canvas = document.createElement('canvas');
+  canvas.width = Math.ceil(W * k);
+  canvas.height = Math.ceil(H * k);
+  var ctx = canvas.getContext('2d');
+  ctx.scale(k, k);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, W, H);
+
+  // เส้น: ลำดับเดียวกับบนจอ (casing ของแต่ละครอบครัวก่อนเส้นจริง → จุดไขว้มีช่องว่างเหมือนกัน)
+  var lines = linksEl.querySelector('g.lines:not(.leaving)');
+  if (lines) {
+    ctx.lineCap = 'butt';
+    ctx.lineJoin = 'round';
+    Array.prototype.forEach.call(lines.querySelectorAll('path'), function (p) {
+      var st = exportLineStyle(p);
+      ctx.strokeStyle = st.color;
+      ctx.lineWidth = st.width;
+      ctx.stroke(new Path2D(p.getAttribute('d')));
+    });
+  }
+
+  var cards = Array.prototype.slice.call(cardsEl.querySelectorAll('.card'));
+  var imgs = cards.map(function (c) { var im = c.querySelector('img.avatar'); return im ? imageReady(im) : Promise.resolve(null); });
+  return Promise.all(imgs).then(function (loaded) {
+    cards.forEach(function (card, i) {
+      var x = parseFloat(card.style.left), y = parseFloat(card.style.top);
+      var w = parseFloat(card.style.width), h = parseFloat(card.style.height);
+      var cs = getComputedStyle(card);
+      var bw = parseFloat(cs.borderTopWidth) || 2;
+      var r = parseFloat(cs.borderTopLeftRadius) || 10;
+      ctx.save();
+      if (card.classList.contains('dead')) ctx.filter = 'grayscale(0.5)';
+      if (card.classList.contains('main')) {             // วงแสงรอบการ์ดคนหลัก
+        roundRectPath(ctx, x - 5, y - 5, w + 10, h + 10, r + 5);
+        ctx.fillStyle = 'rgba(245,158,11,0.22)';
+        ctx.fill();
+      }
+      ctx.shadowColor = 'rgba(0,0,0,0.2)';
+      ctx.shadowBlur = 3;
+      ctx.shadowOffsetY = 1;
+      roundRectPath(ctx, x, y, w, h, r);
+      ctx.fillStyle = cs.backgroundColor;
+      ctx.fill();
+      ctx.shadowColor = 'transparent';
+      roundRectPath(ctx, x + bw / 2, y + bw / 2, w - bw, h - bw, Math.max(0, r - bw / 2));
+      ctx.strokeStyle = cs.borderTopColor;
+      ctx.lineWidth = bw;
+      ctx.stroke();
+      var av = card.querySelector('img.avatar');
+      if (av && loaded[i]) drawAvatar(ctx, loaded[i], x + card.clientLeft + av.offsetLeft, y + card.clientTop + av.offsetTop, av.offsetWidth);
+      drawTextEl(ctx, card.querySelector('.name'), x, y, card);
+      drawTextEl(ctx, card.querySelector('.years'), x, y, card);
+      if (card.classList.contains('main')) {
+        ctx.font = '12px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        ctx.fillText('⭐', x + 4, y + 2);
+      }
+      ctx.restore();
+    });
+    return canvas;
+  });
+}
+
+// บันทึกเป็นไฟล์ PNG — คืน Promise<{ width, height, scale }>
+function exportBoardPng(cardsEl, linksEl, layout, filename) {
+  return exportBoardCanvas(cardsEl, linksEl, layout).then(function (canvas) {
+    return new Promise(function (resolve, reject) {
+      canvas.toBlob(function (blob) {
+        if (!blob) { reject(new Error('สร้างรูปไม่สำเร็จ (ผังใหญ่เกินไป?)')); return; }
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = filename || ('ancestor-' + new Date().toISOString().slice(0, 10) + '.png');
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+        resolve({ width: canvas.width, height: canvas.height, scale: canvas.width / Math.ceil(layout.width), blob: blob });
+      }, 'image/png');
+    });
+  });
+}
+
+if (typeof module !== 'undefined') module.exports = { exportScaleFor: exportScaleFor };
+
+</script>
+<script>/* inlined: lock.js */
+// lock.js — รหัสผ่านของเมนูไฟล์ (Import JSON / กู้คืน / โหลดตัวอย่าง / ตัวอย่างใหญ่ / เริ่มใหม่)
+//
+// เก็บแค่ค่า hash (SHA-256 + salt) ไม่มีรหัสจริงในโค้ด — เปิดดู source ของไฟล์ HTML ก็ไม่เห็นรหัส
+// ข้อควรรู้: ตรวจรหัสในเบราว์เซอร์ จึงกันได้แค่การกดพลาดและคนทั่วไป คนที่แก้ไฟล์ HTML หรือใช้ DevTools ข้ามได้
+//
+// เปลี่ยนรหัส: node -e "console.log(require('./prototype/lock.js').passwordHash('รหัสใหม่'))"
+//              แล้วเอาค่าที่ได้มาใส่ PASSWORD_HASH ข้างล่าง (และ npm run build ถ้าใช้ไฟล์เดียว)
+var PASSWORD_SALT = 'ancestor-board:';
+var PASSWORD_HASH = 'd0154da4efc0d105959846915273c1621c4179acdcfc49989442754392d6cc25';
+
+// ค่าคงที่ของ SHA-256 (FIPS 180-4)
+var SHA256_K = [
+  0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+  0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+  0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+  0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+  0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+  0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+  0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+  0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+];
+var SHA256_INIT = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+
+// SHA-256 ของข้อความ (UTF-8) เป็น hex 64 ตัว — ทำงานทันที (ไม่ใช้ crypto.subtle ที่เป็น async และไม่มีในหน้า http://)
+function sha256Hex(text) {
+  function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+  var bytes = new TextEncoder().encode(String(text));
+  var n = bytes.length;
+  var m = new Uint8Array(Math.ceil((n + 9) / 64) * 64);
+  m.set(bytes);
+  m[n] = 0x80;
+  var bits = n * 8, hi = Math.floor(bits / 0x100000000), lo = bits >>> 0, end = m.length;
+  m[end - 8] = hi >>> 24; m[end - 7] = hi >>> 16; m[end - 6] = hi >>> 8; m[end - 5] = hi;   // Uint8Array ตัดเหลือ 8 บิตเอง
+  m[end - 4] = lo >>> 24; m[end - 3] = lo >>> 16; m[end - 2] = lo >>> 8; m[end - 1] = lo;
+  var h = SHA256_INIT.slice(), w = new Array(64), i;
+  for (var off = 0; off < end; off += 64) {
+    for (i = 0; i < 16; i++) {
+      var p = off + i * 4;
+      w[i] = (m[p] << 24) | (m[p + 1] << 16) | (m[p + 2] << 8) | m[p + 3];
+    }
+    for (i = 16; i < 64; i++) {
+      var x = w[i - 15], y = w[i - 2];
+      var s0 = rotr(x, 7) ^ rotr(x, 18) ^ (x >>> 3);
+      var s1 = rotr(y, 17) ^ rotr(y, 19) ^ (y >>> 10);
+      w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+    }
+    var a = h[0], b = h[1], c = h[2], d = h[3], e = h[4], f = h[5], g = h[6], k = h[7];
+    for (i = 0; i < 64; i++) {
+      var t1 = (k + (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) + ((e & f) ^ (~e & g)) + SHA256_K[i] + w[i]) | 0;
+      var t2 = ((rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) + ((a & b) ^ (a & c) ^ (b & c))) | 0;
+      k = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+    }
+    h[0] = (h[0] + a) | 0; h[1] = (h[1] + b) | 0; h[2] = (h[2] + c) | 0; h[3] = (h[3] + d) | 0;
+    h[4] = (h[4] + e) | 0; h[5] = (h[5] + f) | 0; h[6] = (h[6] + g) | 0; h[7] = (h[7] + k) | 0;
+  }
+  return h.map(function (v) { return ('0000000' + (v >>> 0).toString(16)).slice(-8); }).join('');
+}
+
+function passwordHash(pw) { return sha256Hex(PASSWORD_SALT + pw); }
+
+// ตรงทุกตัวอักษร (ตัวพิมพ์เล็ก/ใหญ่ต่างกัน ไม่ตัดช่องว่าง)
+function checkPassword(pw) { return typeof pw === 'string' && passwordHash(pw) === PASSWORD_HASH; }
+
+if (typeof module !== 'undefined') {
+  module.exports = { PASSWORD_SALT, PASSWORD_HASH, sha256Hex, passwordHash, checkPassword };
+}
+
+</script>
+<script>/* inlined: app.js */
+// app.js — เชื่อมทุกอย่าง: คลิกการ์ด → เมนู, form, pan/zoom, บันทึก/สำรอง/กู้คืน, เลิกทำ/ทำซ้ำ, ค้นหา,
+//          รูปบนการ์ด, บันทึกเป็นรูป, พิมพ์, export/import, จัดลำดับพี่น้อง
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var boardEl = $('board'), worldEl = $('world'), cardsEl = $('cards'), linksEl = $('links');
+  var menuEl = $('menu'), dlg = $('dlg'), toastEl = $('toast'), alertEl = $('alert');
+
+  var tree = null;          // ผังปัจจุบัน (null = ว่าง)
+  var layout = null;
+  var selectedId = null;
+  var view = { x: 0, y: 0, k: 1 };
+  var viewMode = storageLoadView(); // 'focus' = ผังของคนหลัก (tree.rootId), 'all' = ทุกคน
+  var direction = storageLoadDir(); // 'tb' = บนลงล่าง, 'lr' = ซ้ายไปขวา
+  var pending = null;       // งานที่ form กำลังจะทำ: { kind, personId } | { kind:'edit', personId } | { kind:'first' }
+  var formPhoto;            // รูปในฟอร์ม: undefined = ไม่เปลี่ยน, '' = ลบรูป, 'data:image/...' = รูปใหม่
+  var toastTimer = null;
+  var history = createHistory(50);
+
+  // สถานะการบันทึก
+  var saveFailing = false;  // อยู่ในช่วงที่บันทึกไม่สำเร็จติดกัน → แจ้งครั้งเดียวต่อช่วง
+  var protectBroken = null; // ข้อมูลเดิมที่เสียและสำรองไม่ได้ → ห้ามบันทึกทับจนกว่าผู้ใช้ดาวน์โหลด
+  var sizeWarned = false;
+  var alertKind = null;
+
+  // ---------- วาด / บันทึก ----------
+  function hasMain() { return !!(tree && tree.rootId && tree.people[tree.rootId]); }
+
+  function updateViewButtons() {
+    $('main-name').textContent = hasMain() ? tree.people[tree.rootId].name : '-';
+    $('btn-view-focus').setAttribute('aria-pressed', String(viewMode === 'focus'));
+    $('btn-view-all').setAttribute('aria-pressed', String(viewMode === 'all'));
+    $('btn-dir-tb').setAttribute('aria-pressed', String(direction === 'tb'));
+    $('btn-dir-lr').setAttribute('aria-pressed', String(direction === 'lr'));
+  }
+
+  // anim: 'grow' = ผังใหม่ทั้งผัง (โหลด/import/ตัวอย่าง), 'flip' = ผังเดิมที่เปลี่ยน (เพิ่ม/ลบ/เปลี่ยนคนหลัก), ไม่ใส่ = วาดทันที
+  function refresh(anim) {
+    updateViewButtons();
+    updateUndoButtons();
+    hoverId = null;   // วาดใหม่แล้วไฮไลต์หายหมด ให้ชี้การ์ดครั้งถัดไปไฮไลต์ใหม่ได้
+    search.stale = true;
+    if (!tree || !Object.keys(tree.people).length) {
+      tree = null; layout = null;
+      cardsEl.textContent = '';
+      while (linksEl.firstChild) linksEl.removeChild(linksEl.firstChild);
+      $('empty').hidden = false;
+      if (!protectBroken) storageClear();   // ลบเฉพาะข้อมูลหลัก ชุดสำรองยังกู้คืนได้
+      updatePrintFit();
+      return;
+    }
+    $('empty').hidden = true;
+    var focus = viewMode === 'focus' && hasMain();
+    layout = focus
+      ? computeLayout(focusTree(tree, tree.rootId), { ancestorSides: true, direction: direction })
+      : computeLayout(tree, { direction: direction });
+    renderBoard(cardsEl, linksEl, tree, layout, selectedId, tree.rootId, anim);
+    updatePrintFit();
+    persist();
+  }
+
+  function mb(chars) { return (chars / 1024 / 1024).toFixed(1) + ' MB'; }
+
+  // บันทึกลง localStorage และแจ้งเมื่อบันทึกไม่ได้ (ครั้งเดียวต่อช่วงที่ล้มเหลวติดกัน)
+  function persist() {
+    if (protectBroken) {
+      if (alertKind !== 'broken') {
+        showAlert('⚠️ ยังไม่บันทึกการแก้ไข — ข้อมูลเดิมที่เปิดไม่ได้ยังไม่ได้สำรอง ดาวน์โหลดข้อมูลเดิมก่อน แล้วระบบจะบันทึกให้',
+          [{ label: 'ดาวน์โหลดข้อมูลเดิม', fn: downloadBroken }, { label: 'Export JSON', fn: exportJson }], 'broken');
+      }
+      return;
+    }
+    if (!storageSave(tree)) {
+      if (!saveFailing) {
+        saveFailing = true;
+        showAlert('⚠️ บันทึกไม่ได้ — ที่เก็บข้อมูลในเบราว์เซอร์เต็มหรือถูกบล็อก การแก้ล่าสุดยังไม่ถูกบันทึก ควรกด Export JSON เก็บไว้ทันที',
+          [{ label: 'Export JSON', fn: exportJson }, { label: 'ปิด', fn: hideAlert }], 'save');
+      }
+      return;
+    }
+    if (saveFailing) {
+      saveFailing = false;
+      if (alertKind === 'save') hideAlert();
+      toast('บันทึกได้แล้ว');
+    }
+    var u = storageUsage();
+    if (u.nearFull && !sizeWarned) {
+      sizeWarned = true;
+      toast('ข้อมูลใหญ่ ' + mb(u.size) + ' ใกล้เต็มที่เบราว์เซอร์เก็บได้ (ประมาณ ' + mb(u.limit) + ') — ควร Export JSON เก็บไว้ และลดจำนวนรูป',
+        [{ label: 'Export JSON', fn: exportJson }], 10000);
+    } else if (!u.nearFull) {
+      sizeWarned = false;
+    }
+  }
+
+  function isShown(id) {
+    return !!(layout && layout.nodes.some(function (n) { return n.id === id; }));
+  }
+
+  function setViewMode(mode) {
+    viewMode = mode;
+    storageSaveView(mode);
+    menuEl.hidden = true;
+    refresh('flip');
+    fitView(true);
+  }
+
+  // เปลี่ยนทิศผัง: การ์ดเลื่อนจากที่เดิมไปที่ใหม่ แล้วเส้นงอกใหม่
+  function setDirection(dir) {
+    if (dir === direction) return;
+    direction = dir;
+    storageSaveDir(dir);
+    menuEl.hidden = true;
+    refresh('flip');
+    fitView(true);
+  }
+
+  // ตั้งคนหลัก แล้วแสดงผังของคนนั้น (เลิกทำได้)
+  function setMain(id) {
+    if (tree.rootId !== id) {
+      var before = snapshot();
+      tree.rootId = id;
+      commit(before, 'เปลี่ยนคนหลักเป็น ' + tree.people[id].name);
+    }
+    selectedId = null;
+    setViewMode('focus');
+    toast('ผังของ ' + tree.people[id].name);
+  }
+
+  // ---------- toast (หายเอง) และแถบแจ้งเตือน (ค้างไว้) ----------
+  function fillMessage(el, msg, actions, after) {
+    el.textContent = '';
+    var span = document.createElement('span');
+    span.textContent = msg;
+    el.appendChild(span);
+    (actions || []).forEach(function (a) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = a.label;
+      b.onclick = function () { after(); a.fn(); };
+      el.appendChild(b);
+    });
+  }
+
+  function toast(msg, actions, ms) {
+    fillMessage(toastEl, msg, actions, hideToast);
+    toastEl.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, ms || (actions && actions.length ? 7000 : 3000));
+  }
+  function hideToast() { clearTimeout(toastTimer); toastEl.hidden = true; }
+
+  function showAlert(msg, actions, kind) {
+    $('alert-msg').textContent = msg;
+    var box = $('alert-actions');
+    box.textContent = '';
+    (actions || []).forEach(function (a) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = a.label;
+      b.onclick = a.fn;
+      box.appendChild(b);
+    });
+    alertEl.hidden = false;
+    alertKind = kind || 'info';
+  }
+  function hideAlert() { alertEl.hidden = true; alertKind = null; }
+
+  // ---------- เลิกทำ / ทำซ้ำ ----------
+  function snapshot() { return snapshotTree(tree); }
+
+  // บันทึกขั้นในประวัติหลังแก้ผังสำเร็จ (ถ้าผังไม่ได้เปลี่ยนจริงก็ไม่บันทึก)
+  function commit(before, label) {
+    if (before === snapshot()) return;
+    history.record(before, label);
+    updateUndoButtons();
+  }
+
+  function applySnapshot(state) {
+    var wasEmpty = !tree;
+    tree = restoreSnapshot(state);
+    selectedId = null;
+    menuEl.hidden = true;
+    var empty = !tree;
+    refresh(wasEmpty || empty ? 'grow' : 'flip');
+    if (wasEmpty && !empty) fitView();
+  }
+
+  function undo() {
+    if (!history.canUndo()) return;
+    var e = history.undo(snapshot());
+    applySnapshot(e.state);
+    toast('เลิกทำ: ' + e.label, [{ label: 'ทำซ้ำ', fn: redo }]);
+  }
+
+  function redo() {
+    if (!history.canRedo()) return;
+    var e = history.redo(snapshot());
+    applySnapshot(e.state);
+    toast('ทำซ้ำ: ' + e.label, [{ label: 'เลิกทำ', fn: undo }]);
+  }
+
+  function updateUndoButtons() {
+    var u = $('btn-undo'), r = $('btn-redo');
+    u.disabled = !history.canUndo();
+    r.disabled = !history.canRedo();
+    u.title = history.canUndo() ? 'เลิกทำ: ' + history.undoLabel() + ' (Ctrl+Z)' : 'เลิกทำ (Ctrl+Z)';
+    r.title = history.canRedo() ? 'ทำซ้ำ: ' + history.redoLabel() + ' (Ctrl+Y)' : 'ทำซ้ำ (Ctrl+Y)';
+  }
+
+  $('btn-undo').onclick = undo;
+  $('btn-redo').onclick = redo;
+
+  // ---------- pan / zoom ----------
+  // animate = เลื่อนกล้องนุ่มๆ (ปุ่ม/จัดกลาง/เปลี่ยนคนหลัก) ส่วนลากและล้อเมาส์ต้องตามมือทันที
+  var smoothTimer = null;
+  function applyView(animate) {
+    clearTimeout(smoothTimer);
+    worldEl.classList.toggle('smooth', !!animate);
+    if (animate) smoothTimer = setTimeout(function () { worldEl.classList.remove('smooth'); }, 650);
+    worldEl.style.transform = 'translate(' + view.x + 'px,' + view.y + 'px) scale(' + view.k + ')';
+  }
+
+  function fitView(animate) {
+    if (!layout || !layout.nodes.length) { view = { x: 0, y: 0, k: 1 }; applyView(); return; }
+    var r = boardEl.getBoundingClientRect();
+    var k = Math.min(1, r.width / layout.width, r.height / layout.height);
+    k = Math.max(0.2, k);
+    menuEl.hidden = true;
+    view = { k: k, x: (r.width - layout.width * k) / 2, y: (r.height - layout.height * k) / 2 };
+    applyView(animate === true);
+  }
+
+  function zoomAt(factor, cx, cy, animate) {
+    menuEl.hidden = true;   // เมนูเป็น fixed ตามหน้าจอ ซูมแล้วจะลอยผิดตำแหน่ง
+    var nk = Math.min(2.5, Math.max(0.15, view.k * factor));
+    var real = nk / view.k;
+    view.x = cx - (cx - view.x) * real;
+    view.y = cy - (cy - view.y) * real;
+    view.k = nk;
+    applyView(animate);
+  }
+
+  function nodeOf(id) { return layout && layout.nodes.find(function (m) { return m.id === id; }); }
+
+  // ถ้าการ์ดอยู่นอกจอ เลื่อนผังให้เห็น (เลื่อนนุ่มๆ)
+  function ensureVisible(id) {
+    var n = nodeOf(id);
+    if (!n) return;
+    var r = boardEl.getBoundingClientRect();
+    var x0 = view.x + n.x * view.k, y0 = view.y + n.y * view.k;
+    var x1 = x0 + n.w * view.k, y1 = y0 + n.h * view.k;
+    var pad = 30;
+    if (x0 < pad) view.x += pad - x0; else if (x1 > r.width - pad) view.x -= x1 - (r.width - pad);
+    if (y0 < pad) view.y += pad - y0; else if (y1 > r.height - pad) view.y -= y1 - (r.height - pad);
+    applyView(true);
+  }
+
+  // เลื่อนกล้องให้การ์ดอยู่กลางจอ (ซูมเข้าถ้ายังเล็กเกินอ่าน)
+  function centerOn(id) {
+    var n = nodeOf(id);
+    if (!n) return;
+    var r = boardEl.getBoundingClientRect();
+    var k = Math.min(2.5, Math.max(view.k, 0.8));
+    view = { k: k, x: r.width / 2 - (n.x + n.w / 2) * k, y: r.height / 2 - (n.y + n.h / 2) * k };
+    applyView(true);
+  }
+
+  var drag = null;
+  boardEl.addEventListener('pointerdown', function (e) {
+    if (e.target.closest('.card') || e.target.closest('#menu') || e.target.closest('button') || e.button !== 0) return;
+    drag = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y, moved: false };
+    worldEl.classList.remove('smooth');
+    try { boardEl.setPointerCapture(e.pointerId); } catch (err) { /* pointer ไม่ active — ลากต่อได้ตราบที่เมาส์อยู่บน board */ }
+  });
+  boardEl.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (Math.abs(dx) + Math.abs(dy) > 3) { drag.moved = true; menuEl.hidden = true; boardEl.classList.add('panning'); }
+    view.x = drag.vx + dx; view.y = drag.vy + dy;
+    applyView();
+  });
+  function endDrag() {
+    if (!drag) return;
+    var moved = drag.moved;
+    drag = null;
+    boardEl.classList.remove('panning');
+    if (!moved) deselect();
+  }
+  boardEl.addEventListener('pointerup', endDrag);
+  boardEl.addEventListener('pointercancel', endDrag);
+  boardEl.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    var r = boardEl.getBoundingClientRect();
+    zoomAt(e.deltaY < 0 ? 1.1 : 1 / 1.1, e.clientX - r.left, e.clientY - r.top);
+  }, { passive: false });
+
+  $('btn-fit').onclick = function () { fitView(true); };
+  $('btn-zoom-in').onclick = function () { zoomAt(1.2, boardEl.clientWidth / 2, boardEl.clientHeight / 2, true); };
+  $('btn-zoom-out').onclick = function () { zoomAt(1 / 1.2, boardEl.clientWidth / 2, boardEl.clientHeight / 2, true); };
+  $('btn-view-focus').onclick = function () { setViewMode('focus'); };
+  $('btn-view-all').onclick = function () { setViewMode('all'); };
+  $('btn-dir-tb').onclick = function () { setDirection('tb'); };
+  $('btn-dir-lr').onclick = function () { setDirection('lr'); };
+
+  // ---------- เลือกการ์ด + เมนู ----------
+  function deselect() {
+    selectedId = null;
+    menuEl.hidden = true;
+    var s = cardsEl.querySelector('.selected');
+    if (s) s.classList.remove('selected');
+    highlightPerson(cardsEl, linksEl, tree, null);
+  }
+
+  // ชี้การ์ด → ไฮไลต์เส้นของคนนั้น; เอาเมาส์ออก → กลับไปไฮไลต์คนที่เลือก (ถ้าเมนูเปิดอยู่)
+  var hoverId = null;
+  function menuOwner() { return menuEl.hidden ? null : selectedId; }
+  cardsEl.addEventListener('mouseover', function (e) {
+    var card = e.target.closest('.card');
+    if (!card || card.dataset.id === hoverId) return;
+    hoverId = card.dataset.id;
+    highlightPerson(cardsEl, linksEl, tree, hoverId);
+  });
+  cardsEl.addEventListener('mouseout', function (e) {
+    var to = e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('.card');
+    if (to && cardsEl.contains(to)) return;
+    hoverId = null;
+    highlightPerson(cardsEl, linksEl, tree, menuOwner());
+  });
+
+  // คลิกซ้าย = ตั้งเป็นคนหลัก ⭐ แล้วดูผังของคนนั้น (คนหลักอยู่แล้วในผังของคนหลัก = ไม่ทำอะไร)
+  cardsEl.addEventListener('click', function (e) {
+    var card = e.target.closest('.card');
+    if (!card) return;
+    e.stopPropagation();
+    var id = card.dataset.id;
+    if (id === tree.rootId && viewMode === 'focus') { deselect(); return; }
+    setMain(id);
+  });
+
+  // คลิกขวา (มือถือ: กดค้าง) = เมนู เพิ่ม/แก้ไข/ลบ
+  cardsEl.addEventListener('contextmenu', function (e) {
+    var card = e.target.closest('.card');
+    if (!card) return;
+    e.preventDefault();
+    e.stopPropagation();
+    selectedId = card.dataset.id;
+    var prev = cardsEl.querySelector('.selected');
+    if (prev) prev.classList.remove('selected');
+    card.classList.add('selected');
+    openMenu(selectedId, card);
+    highlightPerson(cardsEl, linksEl, tree, selectedId);
+  });
+
+  function menuItem(label, fn, cls, disabled, title) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = label;
+    if (cls) b.className = cls;
+    if (disabled) b.disabled = true;
+    if (title) b.title = title;
+    b.onclick = function () { menuEl.hidden = true; fn(); };
+    menuEl.appendChild(b);
+  }
+
+  function openMenu(id, cardEl) {
+    var p = tree.people[id];
+    var pf = parentFamilyOf(tree, id);
+    var hasFather = pf && pf.partners.some(function (q) { return tree.people[q].gender === 'M'; });
+    var hasMother = pf && pf.partners.some(function (q) { return tree.people[q].gender === 'F'; });
+    var parentsFull = pf && pf.partners.length >= 2;
+
+    menuEl.textContent = '';
+    var title = document.createElement('div');
+    title.className = 'mname'; title.textContent = p.name;
+    menuEl.appendChild(title);
+
+    menuItem('➕ สามี', function () { openForm({ kind: 'spouse', personId: id, gender: 'M', title: 'เพิ่มสามีของ ' + p.name }); });
+    menuItem('➕ ภรรยา', function () { openForm({ kind: 'spouse', personId: id, gender: 'F', title: 'เพิ่มภรรยาของ ' + p.name }); });
+    menuItem('➕ ลูกชาย', function () { openForm({ kind: 'child', personId: id, gender: 'M', title: 'เพิ่มลูกชายของ ' + p.name }); });
+    menuItem('➕ ลูกสาว', function () { openForm({ kind: 'child', personId: id, gender: 'F', title: 'เพิ่มลูกสาวของ ' + p.name }); });
+    if (!parentsFull && !hasFather) menuItem('➕ พ่อ', function () { openForm({ kind: 'parent', personId: id, gender: 'M', title: 'เพิ่มพ่อของ ' + p.name }); });
+    if (!parentsFull && !hasMother) menuItem('➕ แม่', function () { openForm({ kind: 'parent', personId: id, gender: 'F', title: 'เพิ่มแม่ของ ' + p.name }); });
+    // ลำดับพี่น้อง (เฉพาะคนที่มีพี่น้องพ่อแม่เดียวกัน) — ผังซ้ายไปขวา พี่อยู่บน น้องอยู่ล่าง
+    var pos = siblingPosition(tree, id);
+    if (pos && pos.count >= 2) {
+      var lr = direction === 'lr', now = 'ตอนนี้เป็นลูกคนที่ ' + (pos.index + 1) + ' จาก ' + pos.count;
+      menuEl.appendChild(document.createElement('hr'));
+      menuItem(lr ? '▲ เป็นพี่ (ย้ายขึ้น)' : '◀ เป็นพี่ (ย้ายซ้าย)', function () { moveSibling(id, -1); }, null, pos.index === 0, now);
+      menuItem(lr ? 'เป็นน้อง (ย้ายลง) ▼' : 'เป็นน้อง (ย้ายขวา) ▶', function () { moveSibling(id, 1); }, null, pos.index === pos.count - 1, now);
+    }
+    menuEl.appendChild(document.createElement('hr'));
+    menuItem('✏️ แก้ไข', function () { openForm({ kind: 'edit', personId: id, title: 'แก้ไข ' + p.name }); });
+    menuItem('🗑️ ลบ', function () { removeSelected(id); }, 'danger');
+
+    menuEl.hidden = false;
+    var r = cardEl.getBoundingClientRect();
+    var mw = menuEl.offsetWidth, mh = menuEl.offsetHeight;
+    var left = r.right + 8, top = r.top;
+    if (left + mw > window.innerWidth - 8) left = Math.max(8, r.left - mw - 8);
+    if (top + mh > window.innerHeight - 8) top = Math.max(8, window.innerHeight - mh - 8);
+    menuEl.style.left = left + 'px'; menuEl.style.top = top + 'px';
+  }
+
+  function removeSelected(id) {
+    var p = tree.people[id];
+    if (!confirm('ลบ "' + p.name + '" ออกจากผัง?\n(คนอื่นที่เกี่ยวข้องยังอยู่ แต่ความสัมพันธ์กับคนนี้จะหายไป — กดเลิกทำได้)')) return;
+    var before = snapshot();
+    var wasMain = id === tree.rootId;
+    removePerson(tree, id);
+    commit(before, 'ลบ ' + p.name);
+    selectedId = null;
+    refresh('flip');
+    if (wasMain && hasMain()) fitView(true);
+    toast('ลบ "' + p.name + '" แล้ว' + (wasMain && hasMain() ? ' — ตอนนี้แสดงผังของ ' + tree.people[tree.rootId].name : ''),
+      [{ label: 'เลิกทำ', fn: undo }]);
+  }
+
+  // ---------- ลำดับพี่น้อง ----------
+  // ข้อความเตือนเมื่อลำดับขัดกับปีเกิด (เตือนเฉยๆ ไม่บล็อก) — birth = ปีเกิดในฟอร์มของ id ที่ยังไม่บันทึก
+  function conflictText(list, id, birth) {
+    if (!list.length) return '';
+    function who(x) {
+      var y = x === id && birth !== undefined ? birth : tree.people[x].birth;
+      return tree.people[x].name + ' (' + y + ')';
+    }
+    var c = list[0];
+    return '⚠️ ลำดับขัดกับปีเกิด: ' + who(c.before) + ' เป็นพี่ของ ' + who(c.after) + ' แต่เกิดทีหลัง' +
+      (list.length > 1 ? ' (และอีก ' + (list.length - 1) + ' คู่)' : '');
+  }
+
+  // a ต้องอยู่ก่อน b ตามข้อมูล แต่บนจอ a อยู่หลัง b? (ผังของคนหลักตรึงพ่อ/แม่ของคนหลักไว้ด้านในติดคู่)
+  function shownOutOfOrder(a, b) {
+    var na = nodeOf(a), nb = nodeOf(b);
+    if (!na || !nb) return false;
+    return direction === 'lr' ? na.y > nb.y : na.x > nb.x;
+  }
+
+  // ย้ายลำดับพี่น้อง: delta -1 = เป็นพี่, +1 = เป็นน้อง — เลิกทำได้ บันทึกอัตโนมัติ การ์ดเลื่อนไปที่ใหม่
+  function moveSibling(id, delta) {
+    var pos = siblingPosition(tree, id);
+    if (!pos) return;
+    var other = tree.families[pos.familyId].children[pos.index + delta];
+    var before = snapshot();
+    if (!moveChild(tree, id, delta)) return;
+    var p = tree.people[id], n = pos.index + delta + 1;
+    commit(before, 'ย้าย ' + p.name + ' เป็นลูกคนที่ ' + n);
+    selectedId = id;
+    refresh('flip');
+    ensureVisible(id);
+    var msg = 'ย้าย "' + p.name + '" เป็นลูกคนที่ ' + n + ' จาก ' + pos.count + ' แล้ว';
+    var warn = conflictText(birthOrderConflicts(tree, id), id);
+    if (warn) msg += ' · ' + warn;
+    if (delta < 0 ? shownOutOfOrder(id, other) : shownOutOfOrder(other, id)) {
+      msg += ' · ในผังของคนหลัก พ่อแม่และบรรพบุรุษของคนหลักอยู่ติดคู่เสมอ — กด "ทั้งหมด" เพื่อดูลำดับจริง';
+    }
+    toast(msg, [{ label: 'เลิกทำ', fn: undo }], warn ? 10000 : 7000);
+  }
+
+  // ช่อง "ลูกคนที่ [n] จาก m" ในฟอร์มแก้ไข (เฉพาะคนที่มีพี่น้อง)
+  function setupOrder(id) {
+    var pos = id ? siblingPosition(tree, id) : null;
+    var row = $('f-order-row'), sel = $('f-order');
+    sel.textContent = '';
+    row.hidden = !(pos && pos.count >= 2);
+    if (!row.hidden) {
+      for (var i = 0; i < pos.count; i++) {
+        var o = document.createElement('option');
+        o.value = String(i);
+        o.textContent = (i + 1) + (i === 0 ? ' (คนโต)' : i === pos.count - 1 ? ' (คนเล็ก)' : '');
+        sel.appendChild(o);
+      }
+      sel.value = String(pos.index);
+      $('f-order-count').textContent = pos.count;
+    }
+    updateOrderWarn();
+  }
+
+  function formYear(el) {
+    var y = numOrNull(el.value);
+    return y !== null && Number.isInteger(y) ? y : null;
+  }
+
+  // เตือนทันทีเมื่อเลือกลำดับหรือพิมพ์ปีเกิดที่ขัดกัน (ยังบันทึกได้)
+  function updateOrderWarn() {
+    var w = $('f-order-warn');
+    var id = pending && pending.kind === 'edit' && tree && tree.people[pending.personId] ? pending.personId : null;
+    var list = [], birth;
+    if (id) {
+      birth = formYear($('f-birth'));
+      var o = { birth: birth };
+      if (!$('f-order-row').hidden) o.index = Number($('f-order').value);
+      list = birthOrderConflicts(tree, id, o);
+    }
+    w.textContent = list.length ? conflictText(list, id, birth) + ' — เปลี่ยน "ลูกคนที่" หรือบันทึกแบบนี้ก็ได้' : '';
+    w.hidden = !list.length;
+  }
+
+  $('f-order').onchange = updateOrderWarn;
+  $('f-birth').addEventListener('input', updateOrderWarn);
+
+  // ---------- form ----------
+  function setPhotoPreview(src) {
+    var img = $('f-photo-preview');
+    img.hidden = !src;
+    if (src) img.src = src; else img.removeAttribute('src');
+    $('f-photo-clear').hidden = !src;
+  }
+
+  function openForm(job) {
+    pending = job;
+    formPhoto = undefined;
+    $('form-title').textContent = job.title;
+    $('form-error').hidden = true;
+    var editing = job.kind === 'edit';
+    var p = editing ? tree.people[job.personId] : null;
+    $('f-name').value = p ? p.name : '';
+    $('f-gender').value = p ? p.gender : (job.gender || 'M');
+    $('f-gender').disabled = !editing && job.kind !== 'first';  // เพิ่มสามี/ภรรยา/ลูก/พ่อ/แม่ → เพศกำหนดจากเมนู
+    $('f-birth').value = p && p.birth !== null ? p.birth : '';
+    $('f-death').value = p && p.death !== null ? p.death : '';
+    $('f-note').value = p ? p.note : '';
+    $('f-photo').value = '';
+    setPhotoPreview(p && p.photo ? p.photo : '');
+    setupOrder(editing ? job.personId : null);
+    dlg.showModal();
+    $('f-name').focus();
+  }
+
+  // ย่อรูปในเบราว์เซอร์ให้ด้านยาวไม่เกิน max px แล้วเก็บเป็น JPEG data URL
+  // (อ่านไฟล์เป็น data URL ก่อน เพราะรูปจาก data URL ไม่ทำให้ canvas "ปนเปื้อน" แม้เปิดจาก file://)
+  function resizePhoto(file, max) {
+    return new Promise(function (resolve, reject) {
+      if (!/^image\//.test(file.type)) { reject(new Error('ไฟล์นี้ไม่ใช่รูป')); return; }
+      var reader = new FileReader();
+      reader.onerror = function () { reject(new Error('อ่านไฟล์ไม่ได้')); };
+      reader.onload = function () {
+        var img = new Image();
+        img.onerror = function () { reject(new Error('เปิดรูปนี้ไม่ได้')); };
+        img.onload = function () {
+          var s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+          var w = Math.max(1, Math.round(img.naturalWidth * s)), h = Math.max(1, Math.round(img.naturalHeight * s));
+          var c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          var ctx = c.getContext('2d');
+          ctx.fillStyle = '#fff';           // JPEG ไม่มีพื้นโปร่งใส
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(c.toDataURL('image/jpeg', 0.85));
+        };
+        img.src = String(reader.result);
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  $('f-photo').onchange = function (e) {
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    $('form-error').hidden = true;
+    resizePhoto(f, 160).then(function (url) {
+      formPhoto = url;
+      setPhotoPreview(url);
+    }, function (err) {
+      $('form-error').textContent = 'ใส่รูปไม่ได้: ' + err.message;
+      $('form-error').hidden = false;
+    });
+  };
+  $('f-photo-clear').onclick = function () { formPhoto = ''; $('f-photo').value = ''; setPhotoPreview(''); };
+
+  function numOrNull(s) { s = s.trim(); return s === '' ? null : Number(s); }
+
+  $('f-cancel').onclick = function () { dlg.close(); pending = null; };
+
+  $('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var data = {
+      name: $('f-name').value,
+      gender: $('f-gender').value,
+      birth: numOrNull($('f-birth').value),
+      death: numOrNull($('f-death').value),
+      note: $('f-note').value
+    };
+    if (formPhoto !== undefined) data.photo = formPhoto;
+    var job = pending, newId = null;
+    var before = snapshot();
+    try {
+      if (job.kind === 'first') {
+        tree = createTree(data); newId = tree.rootId;
+      } else if (job.kind === 'edit') {
+        updatePerson(tree, job.personId, data); newId = job.personId;
+        // ลูกคนที่ ... ในฟอร์ม → ย้ายในขั้นเลิกทำเดียวกับการแก้ไข
+        if (!$('f-order-row').hidden) setChildIndex(tree, job.personId, Number($('f-order').value));
+      } else if (job.kind === 'spouse') {
+        newId = addSpouse(tree, job.personId, data);
+      } else if (job.kind === 'child') {
+        newId = addChild(tree, job.personId, data);   // มีคู่หลายคน → ลูกอยู่กับคู่ล่าสุด
+      } else if (job.kind === 'parent') {
+        newId = addParent(tree, job.personId, data);
+      }
+    } catch (err) {
+      $('form-error').textContent = err.message; $('form-error').hidden = false;
+      return;
+    }
+    commit(before, (job.kind === 'edit' ? 'แก้ไข ' : 'เพิ่ม ') + tree.people[newId].name);
+    dlg.close(); pending = null;
+    selectedId = newId;
+    var first = job.kind === 'first';
+    refresh(first ? 'grow' : 'flip');
+    if (first) fitView(); else ensureVisible(newId);
+    if (!isShown(newId)) {
+      toast('เพิ่ม "' + tree.people[newId].name + '" แล้ว แต่ไม่อยู่ในผังของ ' + tree.people[tree.rootId].name +
+        ' — กด "ทั้งหมด" หรือคลิกการ์ดคนที่เกี่ยวข้องเพื่อดูผังของเขา');
+    }
+  });
+
+  // ---------- ค้นหา ----------
+  var searchEl = $('search'), searchCount = $('search-count');
+  var search = { q: null, ids: [], i: -1, stale: true };
+
+  function runSearch() {
+    search = { q: searchEl.value, ids: tree ? findPeople(tree, searchEl.value) : [], i: -1, stale: false };
+    var hasQ = !!normalizeName(searchEl.value);
+    searchCount.textContent = hasQ ? (search.ids.length ? search.ids.length + ' คน' : 'ไม่พบ') : '';
+  }
+
+  // Enter = ไปคนถัดไปที่ตรง (Shift+Enter = ย้อน); ถ้าคนนั้นไม่อยู่ในผังที่แสดง เสนอให้ดูทั้งหมดหรือตั้งเป็นคนหลัก
+  function searchNext(step) {
+    if (search.stale || search.q !== searchEl.value) runSearch();
+    if (!normalizeName(searchEl.value)) return;
+    if (!search.ids.length) { toast('ไม่พบ "' + searchEl.value.trim() + '"'); return; }
+    search.i = (search.i + step + search.ids.length) % search.ids.length;
+    searchCount.textContent = (search.i + 1) + '/' + search.ids.length;
+    revealPerson(search.ids[search.i]);
+  }
+
+  function revealPerson(id) {
+    var name = tree.people[id].name;
+    if (isShown(id)) { flashCard(id); return; }
+    toast('"' + name + '" ไม่อยู่ในผังของ ' + tree.people[tree.rootId].name, [
+      { label: 'ดูทั้งหมด', fn: function () { setViewMode('all'); flashCard(id); } },
+      { label: 'ตั้งเป็นคนหลัก', fn: function () { setMain(id); flashCard(id); } }
+    ], 10000);
+  }
+
+  function flashCard(id) {
+    centerOn(id);
+    var card = Array.prototype.find.call(cardsEl.querySelectorAll('.card'), function (c) { return c.dataset.id === id; });
+    if (!card) return;
+    Array.prototype.forEach.call(cardsEl.querySelectorAll('.card.found'), function (c) { c.classList.remove('found'); });
+    void card.offsetWidth;            // เริ่มแอนิเมชันใหม่แม้ค้นคนเดิมซ้ำ
+    card.classList.add('found');
+    setTimeout(function () { card.classList.remove('found'); }, 2400);
+    highlightPerson(cardsEl, linksEl, tree, id);
+  }
+
+  searchEl.addEventListener('input', runSearch);
+  searchEl.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); searchNext(e.shiftKey ? -1 : 1); }
+    else if (e.key === 'Escape') { searchEl.value = ''; runSearch(); searchEl.blur(); }
+  });
+
+  // ---------- รหัสผ่าน (lock.js) ----------
+  // Import JSON / กู้คืน / โหลดตัวอย่าง / ตัวอย่างใหญ่ / เริ่มใหม่ ต้องใส่รหัสทุกครั้ง; ยกเลิก/Esc/รหัสผิด = ไม่ทำอะไร
+  var lockDlg = $('dlg-lock'), lockJob = null;
+
+  function requirePassword(what, fn) {
+    lockJob = fn;
+    $('lock-what').textContent = what;
+    $('lock-input').value = '';
+    $('lock-error').hidden = true;
+    if (!lockDlg.open) lockDlg.showModal();
+    $('lock-input').focus();
+  }
+
+  $('lock-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var input = $('lock-input'), err = $('lock-error');
+    if (!checkPassword(input.value)) {
+      err.textContent = /[ก-๙]/.test(input.value)
+        ? 'รหัสผ่านไม่ถูกต้อง — แป้นพิมพ์เป็นภาษาไทยอยู่ เปลี่ยนเป็นภาษาอังกฤษแล้วพิมพ์ใหม่'
+        : 'รหัสผ่านไม่ถูกต้อง';
+      err.hidden = false;
+      input.select();
+      return;
+    }
+    var fn = lockJob;
+    lockJob = null;
+    input.value = '';
+    lockDlg.close();
+    if (fn) fn();
+  });
+  $('lock-cancel').onclick = function () { lockJob = null; lockDlg.close(); };
+  // ปิดด้วย Esc: ล้างช่องรหัส (event close มาทีหลังแบบ async — ถ้าเปิดหน้าต่างใหม่ไปแล้วไม่ต้องทำอะไร)
+  // lockJob ที่ค้างไม่มีผล เพราะ submit ได้เฉพาะตอนหน้าต่างเปิด ซึ่งต้องผ่าน requirePassword ที่ตั้งงานใหม่ทุกครั้ง
+  lockDlg.addEventListener('close', function () { if (!lockDlg.open) $('lock-input').value = ''; });
+
+  // ---------- กู้คืน ----------
+  function fmtTime(t) {
+    try { return new Date(t).toLocaleString('th-TH', { dateStyle: 'medium', timeStyle: 'short' }); }
+    catch (e) { return new Date(t).toLocaleString(); }
+  }
+
+  function li(text, buttons) {
+    var row = document.createElement('li');
+    var span = document.createElement('span');
+    span.className = 'when';
+    span.textContent = text;
+    row.appendChild(span);
+    buttons.forEach(function (b) {
+      var el = document.createElement('button');
+      el.type = 'button';
+      el.textContent = b.label;
+      if (b.cls) el.className = b.cls;
+      el.onclick = b.fn;
+      row.appendChild(el);
+    });
+    return row;
+  }
+
+  function openRestore() {
+    var info = storageBackups();
+    var list = $('restore-list'), bl = $('restore-broken');
+    list.textContent = '';
+    bl.textContent = '';
+    if (!info.backups.length) list.appendChild(li('ยังไม่มีชุดสำรอง (ระบบจะเก็บให้อัตโนมัติเมื่อแก้ผัง)', []));
+    info.backups.forEach(function (b, i) {
+      list.appendChild(li(fmtTime(b.t) + ' · ' + b.n + ' คน' + (i === 0 ? ' (ล่าสุด)' : ''), [
+        { label: 'กู้คืน', cls: 'primary', fn: function () { restoreBackup(b.slot, fmtTime(b.t)); } },
+        { label: 'ดาวน์โหลด', fn: function () {
+          storageDownloadText(storageReadRaw(BACKUP_SLOT_KEY + b.slot), 'ancestor-backup-' + new Date(b.t).toISOString().slice(0, 16).replace(':', '-') + '.json');
+        } }
+      ]));
+    });
+    $('restore-broken-wrap').hidden = !info.broken.length;
+    info.broken.forEach(function (b) {
+      var when = b.label.slice(0, 10) + ' ' + b.label.slice(11, 16).replace('-', ':');
+      bl.appendChild(li(when + ' · ' + Math.ceil(b.size / 1024) + ' KB', [
+        { label: 'ดาวน์โหลด', fn: function () { storageDownloadText(storageReadRaw(b.key), 'ancestor-broken-' + b.label + '.txt', 'text/plain'); } },
+        { label: 'ลบ', cls: 'danger', fn: function () {
+          if (confirm('ลบข้อมูลที่เปิดไม่ได้ชุดนี้ออกจากเบราว์เซอร์? (ควรดาวน์โหลดเก็บไว้ก่อน)')) { storageRemove(b.key); openRestore(); }
+        } }
+      ]));
+    });
+    var d = $('dlg-restore');
+    if (!d.open) d.showModal();
+  }
+
+  function restoreBackup(slot, when) {
+    var t;
+    try { t = storageReadBackup(slot); }
+    catch (err) { alert('กู้คืนไม่ได้: ' + err.message); return; }
+    if (tree && !confirm('แทนที่ผังปัจจุบันด้วยชุดสำรองเมื่อ ' + when + '?\n(กด ↶ เลิกทำได้ถ้าเปลี่ยนใจ)')) return;
+    var before = snapshot();
+    protectBroken = null;     // ผู้ใช้เลือกกู้คืนเอง → บันทึกได้ (ข้อมูลเสียสำรองไว้แล้วหรือผู้ใช้ตัดสินใจแล้ว)
+    if (alertKind === 'broken') hideAlert();
+    tree = t;
+    commit(before, 'กู้คืนชุดสำรอง ' + when);
+    selectedId = null; menuEl.hidden = true;
+    $('dlg-restore').close();
+    refresh('grow'); fitView();
+    toast('กู้คืนแล้ว: ' + Object.keys(t.people).length + ' คน', [{ label: 'เลิกทำ', fn: undo }]);
+  }
+
+  $('btn-restore').onclick = function () { requirePassword('กู้คืน', openRestore); };
+  $('restore-close').onclick = function () { $('dlg-restore').close(); };
+
+  // ---------- ข้อมูลที่บันทึกไว้เปิดไม่ได้ ----------
+  var broken = null;
+
+  function downloadBroken() {
+    if (!broken) return;
+    var isJson = true;
+    try { JSON.parse(broken.raw); } catch (e) { isJson = false; }
+    storageDownloadText(broken.raw, 'ancestor-broken-' + new Date().toISOString().slice(0, 19).replace(/:/g, '-') + (isJson ? '.json' : '.txt'),
+      isJson ? 'application/json' : 'text/plain');
+    if (protectBroken) {      // ผู้ใช้มีไฟล์แล้ว → เริ่มบันทึกได้
+      protectBroken = null;
+      if (alertKind === 'broken') hideAlert();
+      if (tree) persist();
+    }
+  }
+
+  function showBroken(b) {
+    broken = b;
+    $('broken-reason').textContent = b.reason;
+    $('broken-key').textContent = b.backupKey || '';
+    $('broken-saved').hidden = !b.backedUp;
+    $('broken-unsaved').hidden = b.backedUp;
+    var n = storageBackups().backups.length;
+    $('broken-backups').hidden = !n;
+    $('broken-backups-n').textContent = n;
+    $('broken-restore').hidden = !n;
+    $('dlg-broken').showModal();
+  }
+
+  $('broken-download').onclick = downloadBroken;
+  // หน้าต่างรหัสผ่านซ้อนบนหน้าต่างนี้ — ปิดหน้าต่างนี้เมื่อรหัสถูกเท่านั้น (ยกเลิก = ยังอยู่ที่หน้าต่างนี้)
+  $('broken-restore').onclick = function () {
+    requirePassword('กู้คืน', function () { $('dlg-broken').close(); openRestore(); });
+  };
+  $('broken-close').onclick = function () {
+    if (protectBroken && !confirm('ยังไม่ได้ดาวน์โหลดข้อมูลเดิม ถ้าเริ่มผังใหม่ ข้อมูลเดิมจะถูกบันทึกทับเมื่อแก้ผัง\nดำเนินการต่อ? (กด "ยกเลิก" เพื่อกลับไปดาวน์โหลดก่อน)')) return;
+    protectBroken = null;
+    if (alertKind === 'broken') hideAlert();
+    $('dlg-broken').close();
+  };
+
+  // ---------- บันทึกเป็นรูป / พิมพ์ ----------
+  $('btn-image').onclick = function () {
+    if (!layout) { toast('ยังไม่มีผังให้บันทึก'); return; }
+    highlightPerson(cardsEl, linksEl, tree, null);
+    exportBoardPng(cardsEl, linksEl, layout).then(function (r) {
+      toast('บันทึกรูปแล้ว (' + r.width + ' × ' + r.height + ' px)');
+    }, function (err) { alert('บันทึกรูปไม่สำเร็จ: ' + err.message); });
+  };
+
+  // ขนาด/แนวกระดาษและ scale สำหรับพิมพ์ให้ผังทั้งผังพอดีหน้า A4 (ระยะขอบ 10 มม.)
+  function updatePrintFit() {
+    var st = $('print-fit');
+    if (!st) { st = document.createElement('style'); st.id = 'print-fit'; document.head.appendChild(st); }
+    if (!layout) { st.textContent = ''; return; }
+    var landscape = layout.width >= layout.height;
+    var mm = 96 / 25.4;
+    var pw = ((landscape ? 297 : 210) - 20) * mm - 4, ph = ((landscape ? 210 : 297) - 20) * mm - 4;
+    var k = Math.min(1, pw / layout.width, ph / layout.height);
+    st.textContent = '@page { size: A4 ' + (landscape ? 'landscape' : 'portrait') + '; margin: 10mm; }\n' +
+      '@media print { #world { transform: scale(' + k.toFixed(4) + ') !important; }' +
+      ' #board { width: ' + Math.ceil(layout.width * k) + 'px; height: ' + Math.ceil(layout.height * k) + 'px; flex: none; } }';
+  }
+
+  $('btn-print').onclick = function () {
+    if (!layout) { toast('ยังไม่มีผังให้พิมพ์'); return; }
+    highlightPerson(cardsEl, linksEl, tree, null);
+    window.print();
+  };
+
+  // ---------- toolbar ----------
+  function exportJson() {
+    if (!tree) { toast('ยังไม่มีข้อมูลให้ export'); return; }
+    storageDownload(tree);
+  }
+
+  $('btn-start').onclick = function () { openForm({ kind: 'first', title: 'คนแรกในผัง', gender: 'M' }); };
+  $('btn-export').onclick = exportJson;
+  // กด "ตกลง"/Enter ในหน้าต่างรหัสผ่านนับเป็นการกดของผู้ใช้ → เปิดหน้าต่างเลือกไฟล์ได้
+  $('btn-import').onclick = function () { requirePassword('Import JSON', function () { $('file-import').click(); }); };
+  $('file-import').onchange = function (e) {
+    var f = e.target.files[0];
+    e.target.value = '';
+    if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var t = storageParse(String(reader.result));
+        if (tree && !confirm('Import จะแทนที่ผังปัจจุบันทั้งหมด ดำเนินการต่อ? (กดเลิกทำได้)')) return;
+        var before = snapshot();
+        tree = t;
+        commit(before, 'Import ' + f.name);
+        selectedId = null; menuEl.hidden = true; refresh('grow'); fitView();
+        toast('Import สำเร็จ: ' + Object.keys(t.people).length + ' คน', [{ label: 'เลิกทำ', fn: undo }]);
+      } catch (err) { alert('Import ไม่สำเร็จ: ' + err.message); }
+    };
+    reader.readAsText(f);
+  };
+  function loadSample(data, label) {
+    if (tree && !confirm('โหลดตัวอย่างจะแทนที่ผังปัจจุบัน ดำเนินการต่อ? (กดเลิกทำได้)')) return;
+    var before = snapshot();
+    tree = migrateSiblingOrder(JSON.parse(JSON.stringify(data)));
+    commit(before, label);
+    selectedId = null; menuEl.hidden = true; refresh('grow'); fitView();
+  }
+  $('btn-sample').onclick = function () {          // 17 คน 3 รุ่น
+    requirePassword('โหลดตัวอย่าง', function () { loadSample(SAMPLE_TREE, 'โหลดตัวอย่าง'); });
+  };
+  $('btn-sample-big').onclick = function () {      // 60 คน 5 รุ่น
+    requirePassword('ตัวอย่างใหญ่', function () { loadSample(SAMPLE_BIG_TREE, 'โหลดตัวอย่างใหญ่'); });
+  };
+  function resetTree() {
+    if (tree && !confirm('ล้างผังทั้งหมดและเริ่มใหม่?\n(กดเลิกทำได้ และกู้คืนจากชุดสำรองได้ที่ ไฟล์ → กู้คืน)')) return;
+    var before = snapshot();
+    tree = null;
+    commit(before, 'ล้างผัง');
+    selectedId = null; menuEl.hidden = true; refresh(); view = { x: 0, y: 0, k: 1 }; applyView();
+  }
+  $('btn-reset').onclick = function () { requirePassword('เริ่มใหม่', resetTree); };
+
+  // เมนู "ไฟล์": ปิดเมื่อเลือกรายการหรือคลิกที่อื่น
+  var fileMenu = $('file-menu');
+  fileMenu.addEventListener('click', function (e) { if (e.target.closest('.dd-list button')) fileMenu.open = false; });
+  document.addEventListener('pointerdown', function (e) { if (fileMenu.open && !fileMenu.contains(e.target)) fileMenu.open = false; });
+
+  // ---------- คีย์ลัด ----------
+  function typingIn(el) {
+    return !!(el && el.closest && el.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"]'));
+  }
+  function dialogOpen() { return !!document.querySelector('dialog[open]'); }
+
+  document.addEventListener('keydown', function (e) {
+    if (dialogOpen() || typingIn(e.target)) return;   // กำลังพิมพ์ในฟอร์ม/ช่องค้นหา → ปล่อยให้ช่องนั้นจัดการเอง
+    if (e.key === 'Escape') { deselect(); fileMenu.open = false; return; }
+    if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+    // ใช้ e.code ด้วย เพราะแป้นพิมพ์ภาษาไทย Ctrl+Z ได้ e.key เป็นตัวอักษรไทย
+    var k = e.code === 'KeyZ' ? 'z' : e.code === 'KeyY' ? 'y' : String(e.key).toLowerCase();
+    if (k === 'z' && !e.shiftKey) { e.preventDefault(); undo(); }
+    else if (k === 'y' || (k === 'z' && e.shiftKey)) { e.preventDefault(); redo(); }
+  });
+  window.addEventListener('resize', function () { menuEl.hidden = true; });
+
+  // ให้หน้าเทสอ่านสถานะได้ (ไม่ใช้ในแอป)
+  window.ancestorApp = {
+    getTree: function () { return tree; },
+    getLayout: function () { return layout; },
+    canUndo: function () { return history.canUndo(); },
+    canRedo: function () { return history.canRedo(); }
+  };
+
+  // ---------- เริ่มต้น ----------
+  var loaded = storageLoad();
+  tree = loaded.tree;
+  // ต้องตั้งก่อน refresh ครั้งแรก: ผังว่าง → refresh จะลบข้อมูลหลัก ซึ่งตอนนี้คือข้อมูลเสียที่ยังไม่มีสำเนา
+  if (loaded.broken && !loaded.broken.backedUp) protectBroken = loaded.broken;
+  refresh('grow');
+  fitView();
+  if (loaded.broken) {
+    showBroken(loaded.broken);
+    if (protectBroken) persist();                                  // แสดงแถบเตือนว่ายังไม่บันทึก
+  } else if (loaded.error) {
+    saveFailing = true;
+    showAlert('⚠️ เบราว์เซอร์ไม่ให้ใช้ที่เก็บข้อมูล (localStorage ถูกบล็อก) — แก้ผังได้แต่จะไม่ถูกบันทึก ควรกด Export JSON ก่อนปิดหน้า',
+      [{ label: 'Export JSON', fn: exportJson }, { label: 'ปิด', fn: hideAlert }], 'save');
+  }
+})();
+
+</script>
+</body>
+</html>
